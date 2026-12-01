@@ -1,0 +1,82 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "viaje_id",
+      "conductor",
+      "pasajero",
+      "puntuacion",
+      "fecha_creacion"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "viaje_id": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1,
+        "description": "id en Oracle (viajes.id)"
+      },
+      "conductor": {
+        "bsonType": "object",
+        "required": [
+          "cedula",
+          "nombre"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "cedula": {
+            "bsonType": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "cedula en Oracle (estudiantes.cedula)"
+          },
+          "nombre": {
+            "bsonType": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "pasajero": {
+        "bsonType": "object",
+        "required": [
+          "cedula",
+          "nombre"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "cedula": {
+            "bsonType": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "cedula en Oracle (estudiantes.cedula)"
+          },
+          "nombre": {
+            "bsonType": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "puntuacion": {
+        "bsonType": "int",
+        "minimum": 1,
+        "maximum": 5,
+        "description": "entero de 1 a 5"
+      },
+      "comentario": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 280
+      },
+      "fecha_creacion": {
+        "bsonType": "date"
+      }
+    }
+  }
+}

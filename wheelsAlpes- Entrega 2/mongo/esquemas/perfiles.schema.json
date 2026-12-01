@@ -1,0 +1,79 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id",
+      "nombre",
+      "universidad"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 20,
+        "description": "cedula en Oracle (estudiantes.cedula)"
+      },
+      "nombre": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "universidad": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "nombre"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "nombre": {
+            "bsonType": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "conductor": {
+        "bsonType": "object",
+        "required": [
+          "activo",
+          "zona"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "activo": {
+            "bsonType": "bool"
+          },
+          "zona": {
+            "bsonType": "object",
+            "required": [
+              "id",
+              "nombre"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ]
+              },
+              "nombre": {
+                "bsonType": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

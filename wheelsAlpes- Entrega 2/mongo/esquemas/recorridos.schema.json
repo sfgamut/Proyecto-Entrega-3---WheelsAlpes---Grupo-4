@@ -1,0 +1,49 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id",
+      "conductor_cedula",
+      "vehiculo_placa",
+      "pasajeros",
+      "fecha"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1,
+        "description": "id en Oracle (viajes.id)"
+      },
+      "conductor_cedula": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 20,
+        "description": "cedula en Oracle (estudiantes.cedula)"
+      },
+      "vehiculo_placa": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 10
+      },
+      "pasajeros": {
+        "bsonType": "array",
+        "minItems": 1,
+        "maxItems": 10,
+        "uniqueItems": true,
+        "items": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "description": "cedula en Oracle (estudiantes.cedula)"
+        }
+      },
+      "fecha": {
+        "bsonType": "date"
+      }
+    }
+  }
+}
