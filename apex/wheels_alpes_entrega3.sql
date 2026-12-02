@@ -19,7 +19,7 @@ whenever sqlerror exit sql.sqlcode rollback
 begin
 wwv_flow_imp.import_begin (
  p_version_yyyy_mm_dd=>'2026.04.07'
-,p_release=>'26.2.0'
+,p_release=>'26.2.2'
 ,p_default_workspace_id=>45644205390792161815
 ,p_default_application_id=>193190
 ,p_default_id_offset=>0
@@ -33,15 +33,15 @@ prompt APPLICATION 193190 - Wheels Alpes
 -- Application Export:
 --   Application:     193190
 --   Name:            Wheels Alpes
---   Date and Time:   17:43 Sunday October 25, 2026
---   Exported By:     S.FONSECAM2@UNIANDES.EDU.CO
+--   Date and Time:   04:13 Wednesday December 2, 2026
+--   Exported By:     E.SERNAM@UNIANDES.EDU.CO
 --   Flashback:       0
 --   Export Type:     Application Export
---     Pages:                      7
---       Items:                   19
---       Processes:               10
---       Regions:                 10
---       Buttons:                  8
+--     Pages:                     25
+--       Items:                   54
+--       Processes:               17
+--       Regions:                 51
+--       Buttons:                 21
 --       Dynamic Actions:          1
 --     Shared Components:
 --       Logic:
@@ -49,20 +49,20 @@ prompt APPLICATION 193190 - Wheels Alpes
 --       Navigation:
 --         Lists:                  2
 --         Breadcrumbs:            1
---           Entries:              5
+--           Entries:             23
 --       Security:
 --         Authentication:         1
---         Authorization:          1
+--         Authorization:          3
 --       User Interface:
 --         Themes:                 1
 --         Templates:
---         LOVs:                   2
+--         LOVs:                   3
 --       PWA:
 --       Globalization:
 --       Reports:
 --       E-Mail:
 --     Supporting Objects:  Included
---   Version:         26.2.0
+--   Version:         26.2.2
 --   Instance ID:     63113759365424
 --
 
@@ -106,12 +106,12 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_01=>'APP_NAME'
 ,p_substitution_value_01=>'Wheels Alpes'
 ,p_created_on=>wwv_flow_imp.dz('20261024223046Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261025014515Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202040642Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
 ,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>2461338223047
-,p_version_scn=>'15849199193691'
+,p_version_scn=>'15864832130573'
 ,p_print_server_type=>'INSTANCE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'Y'
@@ -375,11 +375,153 @@ wwv_flow_imp_shared.create_list(
  p_id=>wwv_flow_imp.id(7566861850603337159)
 ,p_name=>'Navigation Menu'
 ,p_static_id=>'navigation-menu'
-,p_version_scn=>'SH256:aj3jHNCrFWkOvIClFyYTcFf3aV3ahENedUfVU28g_n4'
+,p_version_scn=>'SH256:59bIxS0uHUpB93wPJRRziESvbnY4fiDeGP4bp0MQDzU'
 ,p_created_on=>wwv_flow_imp.dz('20261024223047Z')
-,p_updated_on=>wwv_flow_imp.dz('20261025004339Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040306Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7878392911203180584)
+,p_list_item_display_sequence=>160
+,p_list_item_link_text=>'Actualizar Estado del Viaje'
+,p_static_id=>'actualizar-estado-del-viaje'
+,p_list_item_link_target=>'f?p=&APP_ID.:17:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'17'
+,p_created_on=>wwv_flow_imp.dz('20261026033408Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033408Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19591060796784810506)
+,p_list_item_display_sequence=>200
+,p_list_item_link_text=>unistr('Consultas de Reputaci\00F3n')
+,p_static_id=>unistr('consultas-de-reputaci\00F3n')
+,p_list_item_link_target=>'f?p=&APP_ID.:21:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'21'
+,p_created_on=>wwv_flow_imp.dz('20261202033808Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202033808Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7869274202625847073)
+,p_list_item_display_sequence=>110
+,p_list_item_link_text=>'Dashboard Conductor'
+,p_static_id=>'dashboard-conductor'
+,p_list_item_link_target=>'f?p=&APP_ID.:12:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'12'
+,p_created_on=>wwv_flow_imp.dz('20261026023832Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023832Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19592878796849887299)
+,p_list_item_display_sequence=>210
+,p_list_item_link_text=>unistr('Dashboard de Reputaci\00F3n del Conductor')
+,p_static_id=>unistr('dashboard-de-reputaci\00F3n-del-conductor')
+,p_list_item_link_target=>'f?p=&APP_ID.:22:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'22'
+,p_created_on=>wwv_flow_imp.dz('20261202035055Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202035055Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19596165395965265987)
+,p_list_item_display_sequence=>220
+,p_list_item_link_text=>unistr('Dashboard de Reputaci\00F3n del Pasajero')
+,p_static_id=>unistr('dashboard-de-reputaci\00F3n-del-pasajero')
+,p_list_item_link_target=>'f?p=&APP_ID.:23:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'23'
+,p_created_on=>wwv_flow_imp.dz('20261202040306Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040306Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7871672866686577484)
+,p_list_item_display_sequence=>130
+,p_list_item_link_text=>'Dashboard Pasajero'
+,p_static_id=>'dashboard-pasajero'
+,p_list_item_link_target=>'f?p=&APP_ID.:14:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'14'
+,p_created_on=>wwv_flow_imp.dz('20261026025730Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026025730Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7863451221588210758)
+,p_list_item_display_sequence=>70
+,p_list_item_link_text=>'Demanda por Localidad'
+,p_static_id=>'demanda-por-localidad'
+,p_list_item_link_target=>'f?p=&APP_ID.:8:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-table'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'8'
+,p_created_on=>wwv_flow_imp.dz('20261026015623Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015623Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7867424731972305276)
+,p_list_item_display_sequence=>80
+,p_list_item_link_text=>'Gestionar Solicitudes'
+,p_static_id=>'gestionar-solicitudes'
+,p_list_item_link_target=>'f?p=&APP_ID.:10:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-ckeck-square-o'
+,p_security_scheme=>wwv_flow_imp.id(7868720484248416620)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'10'
+,p_created_on=>wwv_flow_imp.dz('20261026021208Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023542Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19589438383692680570)
+,p_list_item_display_sequence=>190
+,p_list_item_link_text=>unistr('Gesti\00F3n de Reputaci\00F3n del Conductor')
+,p_static_id=>unistr('gesti\00F3n-de-reputaci\00F3n-del-conductor')
+,p_list_item_link_target=>'f?p=&APP_ID.:20:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'20'
+,p_created_on=>wwv_flow_imp.dz('20261202031628Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202031628Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7764506014598795029)
+,p_list_item_display_sequence=>50
+,p_list_item_link_text=>'Historial de viajes'
+,p_static_id=>'historial-de-viajes'
+,p_list_item_link_target=>'f?p=&APP_ID.:6:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-history'
+,p_security_scheme=>wwv_flow_imp.id(7868720484248416620)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'6'
+,p_created_on=>wwv_flow_imp.dz('20261025180952Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023524Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(7566873393500337205)
@@ -395,16 +537,117 @@ wwv_flow_imp_shared.create_list_item(
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7865620531533717283)
+,p_list_item_display_sequence=>90
+,p_list_item_link_text=>'Ingresos por Localidad'
+,p_static_id=>'ingresos-por-localidad'
+,p_list_item_link_target=>'f?p=&APP_ID.:9:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-table'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'9'
+,p_created_on=>wwv_flow_imp.dz('20261026021655Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021655Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(7579869054303134367)
 ,p_list_item_display_sequence=>40
 ,p_list_item_link_text=>'Mi Perfil'
 ,p_static_id=>'mi-perfil'
-,p_list_item_link_target=>'f?p=&APP_ID.:4:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_link_target=>'f?p=&APP_ID.:4:&SESSION.::&DEBUG.::::'
 ,p_list_item_icon=>'fa-forms'
+,p_security_scheme=>wwv_flow_imp.id(7868574920925803284)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
 ,p_list_item_current_for_pages=>'4'
 ,p_created_on=>wwv_flow_imp.dz('20261025004339Z')
-,p_updated_on=>wwv_flow_imp.dz('20261025004339Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023607Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7794414763962769927)
+,p_list_item_display_sequence=>60
+,p_list_item_link_text=>'Mis Reservas'
+,p_static_id=>'mis-reservas'
+,p_list_item_link_target=>'f?p=&APP_ID.:7:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-list-alt'
+,p_security_scheme=>wwv_flow_imp.id(7868574920925803284)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'7'
+,p_created_on=>wwv_flow_imp.dz('20261025205221Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023640Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19573329191062336029)
+,p_list_item_display_sequence=>170
+,p_list_item_link_text=>unistr('Mis Rese\00F1as')
+,p_static_id=>unistr('mis-rese\00F1as')
+,p_list_item_link_target=>'f?p=&APP_ID.:18:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'18'
+,p_created_on=>wwv_flow_imp.dz('20261202021903Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202021903Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19583520263321865498)
+,p_list_item_display_sequence=>180
+,p_list_item_link_text=>unistr('Perfil P\00FAblico de Reputaci\00F3n')
+,p_static_id=>unistr('perfil-p\00FAblico-de-reputaci\00F3n')
+,p_list_item_link_target=>'f?p=&APP_ID.:19:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'19'
+,p_created_on=>wwv_flow_imp.dz('20261202025621Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202025621Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7876188547887699310)
+,p_list_item_display_sequence=>150
+,p_list_item_link_text=>'Publicar Viaje'
+,p_static_id=>'publicar-viaje'
+,p_list_item_link_target=>'f?p=&APP_ID.:16:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'16'
+,p_created_on=>wwv_flow_imp.dz('20261026031748Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031748Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7869423913806861744)
+,p_list_item_display_sequence=>120
+,p_list_item_link_text=>unistr('Registrar Veh\00EDculo')
+,p_static_id=>unistr('registrar-veh\00EDculo')
+,p_list_item_link_target=>'f?p=&APP_ID.:13:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-car'
+,p_security_scheme=>wwv_flow_imp.id(7868720484248416620)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'13'
+,p_created_on=>wwv_flow_imp.dz('20261026024059Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024541Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7871956643487625013)
+,p_list_item_display_sequence=>140
+,p_list_item_link_text=>'Registro de Conductor'
+,p_static_id=>'registro-de-conductor'
+,p_list_item_link_target=>'f?p=&APP_ID.:15:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'15'
+,p_created_on=>wwv_flow_imp.dz('20261026030525Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026030525Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
 );
@@ -423,6 +666,20 @@ wwv_flow_imp_shared.create_list_item(
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7862425813929612209)
+,p_list_item_display_sequence=>25
+,p_list_item_link_text=>'Solicitar Cupo'
+,p_static_id=>'solicitar-cupo'
+,p_list_item_link_target=>'f?p=&APP_ID.:5:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-plus-circle'
+,p_security_scheme=>wwv_flow_imp.id(7868574920925803284)
+,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20261026015924Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023623Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(7569312951633851193)
 ,p_list_item_display_sequence=>20
 ,p_list_item_link_text=>'Viajes Disponibles'
@@ -433,6 +690,20 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_current_for_pages=>'2'
 ,p_created_on=>wwv_flow_imp.dz('20261024225234Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261024225234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(7868152089964390695)
+,p_list_item_display_sequence=>100
+,p_list_item_link_text=>'Viajes por Conductor'
+,p_static_id=>'viajes-por-conductor'
+,p_list_item_link_target=>'f?p=&APP_ID.:11:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-table'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'11'
+,p_created_on=>wwv_flow_imp.dz('20261026022622Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022622Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
 );
@@ -825,6 +1096,50 @@ wwv_flow_imp_shared.create_security_scheme(
 );
 end;
 /
+prompt --application/shared_components/security/authorizations/es_conductor
+begin
+wwv_flow_imp_shared.create_security_scheme(
+ p_id=>wwv_flow_imp.id(7868720484248416620)
+,p_name=>'ES_CONDUCTOR'
+,p_static_id=>'es-conductor'
+,p_scheme_type=>'NATIVE_EXISTS'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'sql_query', wwv_flow_string.join(wwv_flow_t_varchar2(
+    'SELECT 1 FROM wheels_usuario_rol',
+    'WHERE UPPER(TRIM(apex_username)) = UPPER(TRIM(:APP_USER))',
+    '  AND rol IN (''CONDUCTOR'', ''AMBOS'')')))).to_clob
+,p_error_message=>unistr('Est\00E1 p\00E1gina es solo para conductores')
+,p_version_scn=>'SH256:ZxeAi1l2f0DQVaOibbvIZjm5lRhsH69bIp_KFUoBIvw'
+,p_caching=>'BY_USER_BY_SESSION'
+,p_created_on=>wwv_flow_imp.dz('20261026023041Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023041Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/shared_components/security/authorizations/es_pasajero
+begin
+wwv_flow_imp_shared.create_security_scheme(
+ p_id=>wwv_flow_imp.id(7868574920925803284)
+,p_name=>'ES_PASAJERO'
+,p_static_id=>'es-pasajero'
+,p_scheme_type=>'NATIVE_EXISTS'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'sql_query', wwv_flow_string.join(wwv_flow_t_varchar2(
+    'SELECT 1 FROM wheels_usuario_rol',
+    'WHERE UPPER(TRIM(apex_username)) = UPPER(TRIM(:APP_USER))',
+    '  AND rol IN (''PASAJERO'', ''AMBOS'')')))).to_clob
+,p_error_message=>unistr('Est\00E1 p\00E1gina es solo para pasajeros')
+,p_version_scn=>'SH256:-rzObW2kTQNpsPv7GxWDk6IIQ7GBZEa6T3LtmUfXClU'
+,p_caching=>'BY_USER_BY_SESSION'
+,p_created_on=>wwv_flow_imp.dz('20261026023115Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023115Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+end;
+/
 prompt --application/shared_components/navigation/navigation_bar
 begin
 null;
@@ -875,6 +1190,27 @@ wwv_flow_imp_shared.create_static_lov_data(
 );
 end;
 /
+prompt --application/shared_components/user_interface/lovs/estudiantes_nombre
+begin
+wwv_flow_imp_shared.create_list_of_values(
+ p_id=>wwv_flow_imp.id(7869427186330861927)
+,p_lov_name=>'ESTUDIANTES.NOMBRE'
+,p_static_id=>'estudiantes-nombre'
+,p_source_type=>'TABLE'
+,p_location=>'LOCAL'
+,p_query_table=>'ESTUDIANTES'
+,p_return_column_name=>'CEDULA'
+,p_display_column_name=>'NOMBRE'
+,p_default_sort_column_name=>'NOMBRE'
+,p_default_sort_direction=>'ASC'
+,p_version_scn=>'SH256:scD6gaWL3nCBV0Yc4Ju280nAQgDs6Jjkz8FShZKYFQY'
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+end;
+/
 prompt --application/shared_components/user_interface/lovs/programas_nombre
 begin
 wwv_flow_imp_shared.create_list_of_values(
@@ -912,9 +1248,120 @@ wwv_flow_imp_shared.create_menu(
 ,p_name=>'Breadcrumb'
 ,p_static_id=>'breadcrumb'
 ,p_created_on=>wwv_flow_imp.dz('20261024223047Z')
-,p_updated_on=>wwv_flow_imp.dz('20261025012720Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040307Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7878393982003180617)
+,p_short_name=>'Actualizar Estado del Viaje'
+,p_static_id=>'actualizar-estado-del-viaje'
+,p_link=>'f?p=&APP_ID.:17:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>17
+,p_created_on=>wwv_flow_imp.dz('20261026033408Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033408Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19591062097215810563)
+,p_short_name=>unistr('Consultas de Reputaci\00F3n')
+,p_static_id=>unistr('consultas-de-reputaci\00F3n')
+,p_link=>'f?p=&APP_ID.:21:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>21
+,p_created_on=>wwv_flow_imp.dz('20261202033808Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202033808Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7869275458749847109)
+,p_short_name=>'Dashboard Conductor'
+,p_static_id=>'dashboard-conductor'
+,p_link=>'f?p=&APP_ID.:12:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>12
+,p_created_on=>wwv_flow_imp.dz('20261026023833Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023833Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19593102861740887338)
+,p_short_name=>unistr('Dashboard de Reputaci\00F3n del Conductor')
+,p_static_id=>unistr('dashboard-de-reputaci\00F3n-del-conductor')
+,p_link=>'f?p=&APP_ID.:22:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>22
+,p_created_on=>wwv_flow_imp.dz('20261202035056Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202035056Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19596166426836266026)
+,p_short_name=>unistr('Dashboard de Reputaci\00F3n del Pasajero')
+,p_static_id=>unistr('dashboard-de-reputaci\00F3n-del-pasajero')
+,p_link=>'f?p=&APP_ID.:23:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>23
+,p_created_on=>wwv_flow_imp.dz('20261202040307Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040307Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7871674088808577515)
+,p_short_name=>'Dashboard Pasajero'
+,p_static_id=>'dashboard-pasajero'
+,p_link=>'f?p=&APP_ID.:14:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>14
+,p_created_on=>wwv_flow_imp.dz('20261026025730Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026025730Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7863452268030210786)
+,p_short_name=>'Demanda por Localidad'
+,p_static_id=>'demanda-por-localidad'
+,p_link=>'f?p=&APP_ID.:8:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>8
+,p_created_on=>wwv_flow_imp.dz('20261026015623Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015623Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7867425731939305304)
+,p_short_name=>'Gestionar Solicitudes'
+,p_static_id=>'gestionar-solicitudes'
+,p_link=>'f?p=&APP_ID.:10:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>10
+,p_created_on=>wwv_flow_imp.dz('20261026021208Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021208Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19589439310879680604)
+,p_short_name=>unistr('Gesti\00F3n de Reputaci\00F3n del Conductor')
+,p_static_id=>unistr('gesti\00F3n-de-reputaci\00F3n-del-conductor')
+,p_link=>'f?p=&APP_ID.:20:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>20
+,p_created_on=>wwv_flow_imp.dz('20261202031628Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202031628Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7764507060639795061)
+,p_parent_id=>wwv_flow_imp.id(7566861575954337158)
+,p_short_name=>'Historial de viajes'
+,p_static_id=>'historial-de-viajes'
+,p_link=>'f?p=&APP_ID.:6:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>6
+,p_created_on=>wwv_flow_imp.dz('20261025180952Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025180952Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_menu_option(
  p_id=>wwv_flow_imp.id(7566861575954337158)
@@ -928,6 +1375,17 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7865621542799717315)
+,p_short_name=>'Ingresos por Localidad'
+,p_static_id=>'ingresos-por-localidad'
+,p_link=>'f?p=&APP_ID.:9:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>9
+,p_created_on=>wwv_flow_imp.dz('20261026021655Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021655Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
  p_id=>wwv_flow_imp.id(7579870029718134397)
 ,p_short_name=>'Mi Perfil'
 ,p_static_id=>'mi-perfil'
@@ -935,6 +1393,73 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_page_id=>4
 ,p_created_on=>wwv_flow_imp.dz('20261025004339Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261025004339Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7794416572646769958)
+,p_parent_id=>wwv_flow_imp.id(7566861575954337158)
+,p_short_name=>'Mis Reservas'
+,p_static_id=>'mis-reservas'
+,p_link=>'f?p=&APP_ID.:7:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>7
+,p_created_on=>wwv_flow_imp.dz('20261025205221Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025205221Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19573330114237336041)
+,p_short_name=>unistr('Mis Rese\00F1as')
+,p_static_id=>unistr('mis-rese\00F1as')
+,p_link=>'f?p=&APP_ID.:18:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>18
+,p_created_on=>wwv_flow_imp.dz('20261202021903Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202021903Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19583521121526865541)
+,p_short_name=>unistr('Perfil P\00FAblico de Reputaci\00F3n')
+,p_static_id=>unistr('perfil-p\00FAblico-de-reputaci\00F3n')
+,p_link=>'f?p=&APP_ID.:19:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>19
+,p_created_on=>wwv_flow_imp.dz('20261202025622Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202025622Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7876189601223699342)
+,p_short_name=>'Publicar Viaje'
+,p_static_id=>'publicar-viaje'
+,p_link=>'f?p=&APP_ID.:16:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>16
+,p_created_on=>wwv_flow_imp.dz('20261026031748Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031748Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7869424905671861776)
+,p_short_name=>unistr('Registrar Veh\00EDculo')
+,p_static_id=>unistr('registrar-veh\00EDculo')
+,p_link=>'f?p=&APP_ID.:13:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>13
+,p_created_on=>wwv_flow_imp.dz('20261026024100Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024100Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7871957930997625044)
+,p_short_name=>'Registro de Conductor'
+,p_static_id=>'registro-de-conductor'
+,p_link=>'f?p=&APP_ID.:15:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>15
+,p_created_on=>wwv_flow_imp.dz('20261026030525Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026030525Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
 );
@@ -968,6 +1493,17 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_page_id=>2
 ,p_created_on=>wwv_flow_imp.dz('20261024225234Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261024225234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(7868153039834390721)
+,p_short_name=>'Viajes por Conductor'
+,p_static_id=>'viajes-por-conductor'
+,p_link=>'f?p=&APP_ID.:11:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>11
+,p_created_on=>wwv_flow_imp.dz('20261026022622Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022622Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
 );
@@ -1543,12 +2079,13 @@ wwv_flow_imp_page.create_page(
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_page_is_public_y_n=>'Y'
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20261024234650Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261025001735Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026015345Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
-,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(7575401767342793496)
@@ -1899,12 +2436,13 @@ wwv_flow_imp_page.create_page(
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(7868574920925803284)
 ,p_protection_level=>'C'
 ,p_page_component_map=>'16'
 ,p_created_on=>wwv_flow_imp.dz('20261025004339Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261025010713Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026023314Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
-,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(7579869498092134368)
@@ -2250,12 +2788,13 @@ wwv_flow_imp_page.create_page(
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(7868574920925803284)
 ,p_protection_level=>'C'
 ,p_page_component_map=>'16'
 ,p_created_on=>wwv_flow_imp.dz('20261025012720Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261025014515Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026023340Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
-,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(7594018982360396505)
@@ -2520,6 +3059,7170 @@ wwv_flow_imp_page.create_page_process(
 ,p_internal_uid=>1978576377325398619
 ,p_created_on=>wwv_flow_imp.dz('20261025014429Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261025014515Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00006
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>6
+,p_name=>'Historial de viajes'
+,p_alias=>'HISTORIAL-DE-VIAJES'
+,p_step_title=>'Historial de viajes'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(7868720484248416620)
+,p_protection_level=>'C'
+,p_page_component_map=>'03'
+,p_created_on=>wwv_flow_imp.dz('20261025180952Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026023225Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_last_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7764506422995795031)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261025180952Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025180952Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(7764507515813795334)
+,p_name=>'Historial de viajes'
+,p_static_id=>'historial-de-viajes'
+,p_template=>2103954283454391425
+,p_display_sequence=>10
+,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT v.id AS viaje,',
+'       v.salida,',
+'       v.estado,',
+'       v.costo,',
+'       v.ofrecidos,',
+'       COUNT(CASE WHEN r.estado_reservas = ''aceptada'' THEN 1 END) AS pasajeros_confirmados,',
+'       LISTAGG(CASE WHEN r.estado_reservas = ''aceptada''',
+'                    THEN pe.nombre || '' '' || pe.apellido END, '', '')',
+'         WITHIN GROUP (ORDER BY pe.apellido) AS pasajeros',
+'FROM viajes v',
+'JOIN vehiculos vh ON v.vehiculo = vh.placa',
+'JOIN wheels_usuario_rol u ON u.estudiante_cedula = vh.estudiante',
+'LEFT JOIN reservas r ON r.viaje = v.id',
+'LEFT JOIN estudiantes pe ON pe.cedula = r.estudiante',
+'WHERE UPPER(TRIM(u.apex_username)) = UPPER(TRIM(:APP_USER))',
+'  AND u.rol IN (''CONDUCTOR'', ''AMBOS'')',
+'GROUP BY v.id, v.salida, v.estado, v.costo, v.ofrecidos',
+'ORDER BY v.salida DESC'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261025180955Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026020208Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(1001775912714566140)
+,p_query_column_id=>4
+,p_column_alias=>'COSTO'
+,p_column_display_sequence=>50
+,p_column_heading=>'Costo'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026020207Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(1001775805193566139)
+,p_query_column_id=>3
+,p_column_alias=>'ESTADO'
+,p_column_display_sequence=>40
+,p_column_heading=>'Estado'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026020207Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(1001776089299566141)
+,p_query_column_id=>5
+,p_column_alias=>'OFRECIDOS'
+,p_column_display_sequence=>60
+,p_column_heading=>'Ofrecidos'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026020207Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(1001776288942566143)
+,p_query_column_id=>7
+,p_column_alias=>'PASAJEROS'
+,p_column_display_sequence=>80
+,p_column_heading=>'Pasajeros'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026020207Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(1001776129066566142)
+,p_query_column_id=>6
+,p_column_alias=>'PASAJEROS_CONFIRMADOS'
+,p_column_display_sequence=>70
+,p_column_heading=>'Pasajeros Confirmados'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026020207Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(1001775754919566138)
+,p_query_column_id=>2
+,p_column_alias=>'SALIDA'
+,p_column_display_sequence=>30
+,p_column_heading=>'Salida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026020207Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(1001775541436566136)
+,p_query_column_id=>1
+,p_column_alias=>'VIAJE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Viaje'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026020207Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00007
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>7
+,p_name=>'Mis Reservas'
+,p_alias=>'MIS-RESERVAS'
+,p_step_title=>'Mis Reservas'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(7868574920925803284)
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20261025205221Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026023400Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_last_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7794415208058769929)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261025205221Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025205221Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7794420316781770217)
+,p_plug_name=>'Mis Reservas'
+,p_static_id=>'mis-reservas'
+,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
+,p_plug_template=>2103954283454391425
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    r.viaje AS viaje_id,',
+'    v.salida AS fecha_salida,',
+'    p.nombre AS punto_recogida,',
+'    r.estado_reservas AS estado,',
+'    v.costo AS precio,',
+'    CASE',
+'        WHEN r.estado_reservas = ''aceptada''',
+'         AND v.estado = ''programado''',
+'         AND v.salida >= SYSDATE + 2/24',
+unistr('        THEN ''S\00ED'''),
+'        ELSE ''No''',
+'    END AS puede_cancelar,',
+'    CASE',
+'        WHEN r.estado_reservas = ''aceptada''',
+'         AND v.estado = ''programado''',
+'         AND v.salida >= SYSDATE + 2/24',
+'        THEN r.viaje',
+'        ELSE NULL',
+'    END AS cancelar',
+'FROM reservas r',
+'JOIN viajes v',
+'    ON v.id = r.viaje',
+'JOIN puntos p',
+'    ON p.id = r.punto',
+'JOIN wheels_usuario_rol u',
+'    ON u.estudiante_cedula = r.estudiante',
+'WHERE UPPER(TRIM(u.apex_username)) =',
+'      UPPER(TRIM(:APP_USER))',
+'ORDER BY v.salida DESC'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20261025205224Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025211304Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(7794420432450770217)
+,p_max_row_count_message=>'The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.'
+,p_no_data_found_message=>'No data found.'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>7794420432450770217
+,p_created_on=>wwv_flow_imp.dz('20261025205224Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025211304Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(1001775120122566132)
+,p_db_column_name=>'CANCELAR'
+,p_display_order=>80
+,p_column_identifier=>'G'
+,p_column_label=>'Cancelar'
+,p_column_link=>'f?p=&APP_ID.:7:&SESSION.::&DEBUG.:7:P7_VIAJE_CANCELAR:#CANCELAR#'
+,p_column_linktext=>'Cancelar'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261025205645Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025211304Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7794422883872770226)
+,p_db_column_name=>'ESTADO'
+,p_display_order=>50
+,p_column_identifier=>'D'
+,p_column_label=>'Estado'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261025205224Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025205645Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7794422020583770223)
+,p_db_column_name=>'FECHA_SALIDA'
+,p_display_order=>30
+,p_column_identifier=>'B'
+,p_column_label=>'Fecha Salida'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261025205224Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025205645Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7794423268555770227)
+,p_db_column_name=>'PRECIO'
+,p_display_order=>60
+,p_column_identifier=>'E'
+,p_column_label=>'Precio'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261025205224Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025205645Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7794423689014770228)
+,p_db_column_name=>'PUEDE_CANCELAR'
+,p_display_order=>70
+,p_column_identifier=>'F'
+,p_column_label=>'Puede Cancelar'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261025205224Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025205645Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7794422403263770224)
+,p_db_column_name=>'PUNTO_RECOGIDA'
+,p_display_order=>40
+,p_column_identifier=>'C'
+,p_column_label=>'Punto Recogida'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261025205224Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025205645Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7794421662081770221)
+,p_db_column_name=>'VIAJE_ID'
+,p_display_order=>20
+,p_column_identifier=>'A'
+,p_column_label=>'Viaje Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261025205224Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025205645Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(7794434435169771956)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'primary'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'VIAJE_ID:FECHA_SALIDA:PUNTO_RECOGIDA:ESTADO:PRECIO:PUEDE_CANCELAR'
+,p_created_on=>wwv_flow_imp.dz('20261025205241Z')
+,p_updated_on=>wwv_flow_imp.dz('20261025205241Z')
+,p_created_by=>'ESTUDIANTE1'
+,p_updated_by=>'ESTUDIANTE1'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(1001775464996566135)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(7794420316781770217)
+,p_button_name=>'CONFIRMAR_CANCELACION'
+,p_static_id=>'confirmar-cancelacion'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Confirmar Cancelacion'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261025210902Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015035Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(1001775255490566133)
+,p_name=>'P7_VIAJE_CANCELAR'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(7794420316781770217)
+,p_prompt=>'Reserva a cancelar'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT ''Viaje '' || r.viaje || '' - '' ||',
+'       TO_CHAR(v.salida, ''DD/MM/YYYY HH24:MI'') || '' - '' || p.nombre AS d,',
+'       r.viaje AS r',
+'FROM reservas r',
+'JOIN viajes v ON v.id = r.viaje',
+'JOIN puntos p ON p.id = r.punto',
+'JOIN wheels_usuario_rol u ON u.estudiante_cedula = r.estudiante',
+'WHERE UPPER(TRIM(u.apex_username)) = UPPER(TRIM(:APP_USER))',
+'  AND r.estado_reservas = ''aceptada''',
+'  AND v.estado = ''programado''',
+'  AND v.salida >= SYSDATE + 2/24',
+'ORDER BY v.salida'))
+,p_lov_display_null=>'YES'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261025210317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015035Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(1001775385814566134)
+,p_process_sequence=>10
+,p_process_point=>'ON_SUBMIT_BEFORE_COMPUTATION'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Cancelar reserva RF11'
+,p_static_id=>'cancelar-reserva-rf11'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_estudiante estudiantes.cedula%TYPE;',
+'    v_estado reservas.estado_reservas%TYPE;',
+'    v_salida viajes.salida%TYPE;',
+'    v_estado_viaje viajes.estado%TYPE;',
+'BEGIN',
+'    IF :P7_VIAJE_CANCELAR IS NULL THEN',
+unistr('        RAISE_APPLICATION_ERROR(-20001, ''No se seleccion\00F3 un viaje.'');'),
+'    END IF;',
+'',
+'    SELECT estudiante_cedula',
+'      INTO v_estudiante',
+'      FROM wheels_usuario_rol',
+'     WHERE UPPER(TRIM(apex_username)) =',
+'           UPPER(TRIM(:APP_USER))',
+'       AND rol IN (''PASAJERO'', ''AMBOS'');',
+'',
+'    SELECT v.salida, v.estado',
+'      INTO v_salida, v_estado_viaje',
+'      FROM viajes v',
+'     WHERE v.id = TO_NUMBER(:P7_VIAJE_CANCELAR)',
+'       FOR UPDATE;',
+'',
+'    SELECT estado_reservas',
+'      INTO v_estado',
+'      FROM reservas',
+'     WHERE estudiante = v_estudiante',
+'       AND viaje = TO_NUMBER(:P7_VIAJE_CANCELAR)',
+'       FOR UPDATE;',
+'',
+'    IF v_estado <> ''aceptada''',
+'       OR v_estado_viaje <> ''programado''',
+'       OR v_salida < SYSDATE + 2/24 THEN',
+'        RAISE_APPLICATION_ERROR(',
+'            -20002,',
+'            ''La reserva no puede cancelarse.''',
+'        );',
+'    END IF;',
+'',
+'    UPDATE reservas',
+'       SET estado_reservas = ''cancelada''',
+'     WHERE estudiante = v_estudiante',
+'       AND viaje = TO_NUMBER(:P7_VIAJE_CANCELAR);',
+'',
+'END; '))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(1001775464996566135)
+,p_process_when=>'P7_VIAJE_CANCELAR'
+,p_process_when_type=>'ITEM_IS_NOT_NULL'
+,p_process_success_message=>'Tu reserva fue cancelada correctamente.'
+,p_internal_uid=>1001775385814566134
+,p_created_on=>wwv_flow_imp.dz('20261025210317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015035Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00008
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>8
+,p_name=>'Demanda por Localidad'
+,p_alias=>'DEMANDA-POR-LOCALIDAD'
+,p_step_title=>'Demanda por Localidad'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20261026015623Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7863451639298210759)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026015623Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015623Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7863452859403211034)
+,p_plug_name=>'Demanda por Localidad'
+,p_static_id=>'demanda-por-localidad'
+,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
+,p_plug_template=>2103954283454391425
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    l.nombre AS localidad,',
+'    COUNT(*) AS total_solicitudes',
+'FROM reservas r',
+'INNER JOIN puntos p',
+'    ON r.punto = p.id',
+'INNER JOIN localidades l',
+'    ON p.localidad = l.id',
+'WHERE',
+'    (:P8_FECHA_INICIO IS NULL',
+'     OR r.fecha >= TO_DATE(:P8_FECHA_INICIO, ''YYYY-MM-DD''))',
+'AND',
+'    (:P8_FECHA_FIN IS NULL',
+'     OR r.fecha < TO_DATE(:P8_FECHA_FIN, ''YYYY-MM-DD'') + 1)',
+'GROUP BY l.nombre',
+'ORDER BY total_solicitudes DESC, l.nombre',
+''))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20261026015625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026020029Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(7863452997111211034)
+,p_max_row_count_message=>'The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.'
+,p_no_data_found_message=>'No data found.'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>7863452997111211034
+,p_created_on=>wwv_flow_imp.dz('20261026015625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015625Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7863454122113211038)
+,p_db_column_name=>'LOCALIDAD'
+,p_display_order=>1
+,p_column_identifier=>'A'
+,p_column_label=>'Localidad'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026015625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015625Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7863454546534211040)
+,p_db_column_name=>'TOTAL_SOLICITUDES'
+,p_display_order=>2
+,p_column_identifier=>'B'
+,p_column_label=>'Total Solicitudes'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026015625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015625Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7862369821969604304)
+,p_plug_name=>'Grafico Demanda por Localidad'
+,p_static_id=>'grafico-demanda-por-localidad'
+,p_parent_plug_id=>wwv_flow_imp.id(7863452859403211034)
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>40
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(7862369920871604305)
+,p_region_id=>wwv_flow_imp.id(7862369821969604304)
+,p_chart_type=>'bar'
+,p_height=>'400'
+,p_lazy_loading=>false
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hide_and_show_behavior=>'withRescale'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'on'
+,p_legend_position=>'auto'
+,p_created_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(7862370048574604306)
+,p_chart_id=>wwv_flow_imp.id(7862369920871604305)
+,p_static_id=>'solicitudes-por-localidad'
+,p_seq=>10
+,p_name=>'Solicitudes por Localidad'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    l.nombre AS label,',
+'    COUNT(*) AS value',
+'FROM reservas r',
+'INNER JOIN puntos p',
+'    ON r.punto = p.id',
+'INNER JOIN localidades l',
+'    ON p.localidad = l.id',
+'WHERE',
+'    (:P8_FECHA_INICIO IS NULL',
+'     OR r.fecha >= TO_DATE(:P8_FECHA_INICIO, ''YYYY-MM-DD''))',
+'AND',
+'    (:P8_FECHA_FIN IS NULL',
+'     OR r.fecha < TO_DATE(:P8_FECHA_FIN, ''YYYY-MM-DD'') + 1)',
+'GROUP BY l.nombre',
+'ORDER BY COUNT(*) DESC, l.nombre',
+''))
+,p_ajax_items_to_submit=>'P8_FECHA_INICIO,P8_FECHA_FIN'
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>true
+,p_items_label_position=>'auto'
+,p_created_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862370155135604307)
+,p_chart_id=>wwv_flow_imp.id(7862369920871604305)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862370214282604308)
+,p_chart_id=>wwv_flow_imp.id(7862369920871604305)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021506Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7862369796520604303)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_imp.id(7863452859403211034)
+,p_button_name=>'FILTRAR'
+,p_static_id=>'filtrar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Filtrar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261026020114Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026020114Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862369664227604302)
+,p_name=>'P8_FECHA_FIN'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(7863452859403211034)
+,p_prompt=>'Fecha final'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026015956Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015956Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862369503819604301)
+,p_name=>'P8_FECHA_INICIO'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(7863452859403211034)
+,p_prompt=>'Fecha inicial'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026015956Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026015956Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00009
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>9
+,p_name=>'Ingresos por Localidad'
+,p_alias=>'INGRESOS-POR-LOCALIDAD'
+,p_step_title=>'Ingresos por Localidad'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20261026021655Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7865620965966717285)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026021655Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021655Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7862370625545604312)
+,p_plug_name=>'Grafico de Ingresos por Localidad'
+,p_static_id=>'grafico-de-ingresos-por-localidad'
+,p_parent_plug_id=>wwv_flow_imp.id(7865623178426717583)
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>40
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(7862370713246604313)
+,p_region_id=>wwv_flow_imp.id(7862370625545604312)
+,p_chart_type=>'bar'
+,p_height=>'400'
+,p_lazy_loading=>false
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hide_and_show_behavior=>'withRescale'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'on'
+,p_legend_position=>'auto'
+,p_created_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(7862370895216604314)
+,p_chart_id=>wwv_flow_imp.id(7862370713246604313)
+,p_static_id=>'ingresos-por-localidad'
+,p_seq=>10
+,p_name=>'Ingresos por Localidad'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    l.nombre AS label,',
+'    SUM(v.costo) AS value',
+'FROM reservas r',
+'INNER JOIN viajes v',
+'    ON r.viaje = v.id',
+'INNER JOIN puntos p',
+'    ON r.punto = p.id',
+'INNER JOIN localidades l',
+'    ON p.localidad = l.id',
+'WHERE r.estado_reservas = ''aceptada''',
+'  AND (',
+'      :P9_FECHA_INICIO IS NULL',
+'      OR v.salida >= TO_DATE(:P9_FECHA_INICIO, ''YYYY-MM-DD'')',
+'  )',
+'  AND (',
+'      :P9_FECHA_FIN IS NULL',
+'      OR v.salida < TO_DATE(:P9_FECHA_FIN, ''YYYY-MM-DD'') + 1',
+'  )',
+'GROUP BY l.nombre',
+'ORDER BY SUM(v.costo) DESC',
+''))
+,p_ajax_items_to_submit=>'P9_FECHA_INICIO,P9_FECHA_FIN'
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>true
+,p_items_label_position=>'auto'
+,p_created_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862370933275604315)
+,p_chart_id=>wwv_flow_imp.id(7862370713246604313)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862371070761604316)
+,p_chart_id=>wwv_flow_imp.id(7862370713246604313)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7865623178426717583)
+,p_plug_name=>'Ingresos por Localidad'
+,p_static_id=>'ingresos-por-localidad'
+,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
+,p_plug_template=>2103954283454391425
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    l.nombre AS localidad,',
+'    COUNT(*) AS pasajeros_confirmados,',
+'    SUM(v.costo) AS ingresos_estimados',
+'FROM reservas r',
+'INNER JOIN viajes v',
+'    ON r.viaje = v.id',
+'INNER JOIN puntos p',
+'    ON r.punto = p.id',
+'INNER JOIN localidades l',
+'    ON p.localidad = l.id',
+'WHERE r.estado_reservas = ''aceptada''',
+'  AND (',
+'      :P9_FECHA_INICIO IS NULL',
+'      OR v.salida >= TO_DATE(:P9_FECHA_INICIO, ''YYYY-MM-DD'')',
+'  )',
+'  AND (',
+'      :P9_FECHA_FIN IS NULL',
+'      OR v.salida < TO_DATE(:P9_FECHA_FIN, ''YYYY-MM-DD'') + 1',
+'  )',
+'GROUP BY l.nombre',
+'ORDER BY ingresos_estimados DESC',
+''))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20261026021658Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(7865623232858717583)
+,p_max_row_count_message=>'The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.'
+,p_no_data_found_message=>'No data found.'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>7865623232858717583
+,p_created_on=>wwv_flow_imp.dz('20261026021658Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021658Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7865625251147717590)
+,p_db_column_name=>'INGRESOS_ESTIMADOS'
+,p_display_order=>3
+,p_column_identifier=>'C'
+,p_column_label=>'Ingresos Estimados'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026021658Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021658Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7865624400310717587)
+,p_db_column_name=>'LOCALIDAD'
+,p_display_order=>1
+,p_column_identifier=>'A'
+,p_column_label=>'Localidad'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026021658Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021658Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7865624829938717589)
+,p_db_column_name=>'PASAJEROS_CONFIRMADOS'
+,p_display_order=>2
+,p_column_identifier=>'B'
+,p_column_label=>'Pasajeros Confirmados'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026021658Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021658Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7862370588818604311)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_imp.id(7865623178426717583)
+,p_button_name=>'FILTRAR_INGRESOS'
+,p_static_id=>'filtrar-ingresos'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Filtrar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022234Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862370447539604310)
+,p_name=>'P9_FECHA_FIN'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(7865623178426717583)
+,p_prompt=>'Fecha final'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026021935Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021935Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862370321382604309)
+,p_name=>'P9_FECHA_INICIO'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(7865623178426717583)
+,p_prompt=>'Fecha inicial'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026021848Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021848Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00010
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>10
+,p_name=>'Gestionar Solicitudes'
+,p_alias=>'GESTIONAR-SOLICITUDES'
+,p_step_title=>'Gestionar Solicitudes'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(7868720484248416620)
+,p_protection_level=>'C'
+,p_page_component_map=>'03'
+,p_created_on=>wwv_flow_imp.dz('20261026021208Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026023249Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_last_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7867425193686305278)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026021208Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021208Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(7865386892092691336)
+,p_name=>'Solicitudes pendientes'
+,p_static_id=>'solicitudes-pendientes'
+,p_template=>4075786578761660127
+,p_display_sequence=>10
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT r.viaje,',
+'       TO_CHAR(v.salida, ''DD/MM/YYYY HH24:MI'') AS salida,',
+'       e.nombre || '' '' || e.apellido AS pasajero,',
+'       e.celular,',
+'       p.nombre AS punto_recogida,',
+'       r.fecha AS fecha_solicitud',
+'FROM reservas r',
+'JOIN viajes v ON v.id = r.viaje',
+'JOIN vehiculos vh ON vh.placa = v.vehiculo',
+'JOIN wheels_usuario_rol u ON u.estudiante_cedula = vh.estudiante',
+'JOIN estudiantes e ON e.cedula = r.estudiante',
+'JOIN puntos p ON p.id = r.punto',
+'WHERE UPPER(TRIM(u.apex_username)) = UPPER(TRIM(:APP_USER))',
+'  AND r.estado_reservas = ''pendiente''',
+'  AND v.estado = ''programado''',
+'ORDER BY v.salida'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'Y'
+,p_prn_format=>'PDF'
+,p_prn_output_link_text=>'Print'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width_units=>'PERCENTAGE'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026021515Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021515Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(7865453948338702603)
+,p_query_column_id=>4
+,p_column_alias=>'CELULAR'
+,p_column_display_sequence=>40
+,p_column_heading=>'Celular'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026021515Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(7865454151840702605)
+,p_query_column_id=>6
+,p_column_alias=>'FECHA_SOLICITUD'
+,p_column_display_sequence=>60
+,p_column_heading=>'Fecha Solicitud'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026021515Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(7865453800318702602)
+,p_query_column_id=>3
+,p_column_alias=>'PASAJERO'
+,p_column_display_sequence=>30
+,p_column_heading=>'Pasajero'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026021515Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(7865454076772702604)
+,p_query_column_id=>5
+,p_column_alias=>'PUNTO_RECOGIDA'
+,p_column_display_sequence=>50
+,p_column_heading=>'Punto Recogida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026021515Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(7865453707025702601)
+,p_query_column_id=>2
+,p_column_alias=>'SALIDA'
+,p_column_display_sequence=>20
+,p_column_heading=>'Salida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026021515Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(7865388232469691350)
+,p_query_column_id=>1
+,p_column_alias=>'VIAJE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Viaje'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261026021515Z')
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7865454326100702607)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(7865386892092691336)
+,p_button_name=>'ACEPTAR'
+,p_static_id=>'aceptar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Aceptar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261026021941Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021941Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7865454432599702608)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_imp.id(7865386892092691336)
+,p_button_name=>'RECHAZAR'
+,p_static_id=>'rechazar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Rechazar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261026021941Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021941Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7865454286150702606)
+,p_name=>'P10_SOLICITUD'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(7865386892092691336)
+,p_prompt=>'Solicitud'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT ''Viaje '' || r.viaje || '' - '' || e.nombre || '' '' || e.apellido',
+'       || '' - '' || p.nombre AS d,',
+'       r.estudiante || '':'' || r.viaje AS r',
+'FROM reservas r',
+'JOIN viajes v ON v.id = r.viaje',
+'JOIN vehiculos vh ON vh.placa = v.vehiculo',
+'JOIN wheels_usuario_rol u ON u.estudiante_cedula = vh.estudiante',
+'JOIN estudiantes e ON e.cedula = r.estudiante',
+'JOIN puntos p ON p.id = r.punto',
+'WHERE UPPER(TRIM(u.apex_username)) = UPPER(TRIM(:APP_USER))',
+'  AND r.estado_reservas = ''pendiente''',
+'  AND v.estado = ''programado''',
+'ORDER BY v.salida'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'Selecciona una solicitud '
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026021801Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026021801Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(7865454575121702609)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Gestionar solicitud RF4'
+,p_static_id=>'gestionar-solicitud-rf4'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_est       reservas.estudiante%TYPE;',
+'    v_viaje     reservas.viaje%TYPE;',
+'    v_ofrecidos viajes.ofrecidos%TYPE;',
+'    v_estado    viajes.estado%TYPE;',
+'    v_aceptadas NUMBER;',
+'BEGIN',
+'    IF :P10_SOLICITUD IS NULL THEN',
+'        RAISE_APPLICATION_ERROR(-20001, ''Selecciona una solicitud.'');',
+'    END IF;',
+'',
+'    v_est   := SUBSTR(:P10_SOLICITUD, 1, INSTR(:P10_SOLICITUD, '':'') - 1);',
+'    v_viaje := TO_NUMBER(SUBSTR(:P10_SOLICITUD, INSTR(:P10_SOLICITUD, '':'') + 1));',
+'',
+'    SELECT v.ofrecidos, v.estado',
+'      INTO v_ofrecidos, v_estado',
+'      FROM viajes v',
+'      JOIN vehiculos vh ON vh.placa = v.vehiculo',
+'      JOIN wheels_usuario_rol u ON u.estudiante_cedula = vh.estudiante',
+'     WHERE v.id = v_viaje',
+'       AND UPPER(TRIM(u.apex_username)) = UPPER(TRIM(:APP_USER))',
+'       AND u.rol IN (''CONDUCTOR'', ''AMBOS'')',
+'       FOR UPDATE OF v.ofrecidos;',
+'',
+'    IF v_estado <> ''programado'' THEN',
+'        RAISE_APPLICATION_ERROR(-20002, ''El viaje ya no admite cambios en sus solicitudes.'');',
+'    END IF;',
+'',
+'    IF :REQUEST = ''ACEPTAR'' THEN',
+'        SELECT COUNT(*) INTO v_aceptadas',
+'          FROM reservas',
+'         WHERE viaje = v_viaje AND estado_reservas = ''aceptada'';',
+'',
+'        IF v_aceptadas >= v_ofrecidos THEN',
+'            RAISE_APPLICATION_ERROR(-20003, ''No quedan cupos disponibles en este viaje.'');',
+'        END IF;',
+'',
+'        UPDATE reservas SET estado_reservas = ''aceptada''',
+'         WHERE estudiante = v_est AND viaje = v_viaje',
+'           AND estado_reservas = ''pendiente'';',
+'    ELSE',
+'        UPDATE reservas SET estado_reservas = ''rechazada''',
+'         WHERE estudiante = v_est AND viaje = v_viaje',
+'           AND estado_reservas = ''pendiente'';',
+'    END IF;',
+'',
+'    IF SQL%ROWCOUNT = 0 THEN',
+unistr('        RAISE_APPLICATION_ERROR(-20004, ''La solicitud ya no est\00E1 pendiente.'');'),
+'    END IF;',
+'',
+'EXCEPTION',
+'    WHEN NO_DATA_FOUND THEN',
+'        RAISE_APPLICATION_ERROR(-20005, ''El viaje no pertenece al conductor autenticado.'');',
+'END;'))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when=>'ACEPTAR,RECHAZAR'
+,p_process_when_type=>'REQUEST_IN_CONDITION'
+,p_process_success_message=>'La solicitud fue procesada correctamente'
+,p_internal_uid=>7865454575121702609
+,p_created_on=>wwv_flow_imp.dz('20261026022105Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022139Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00011
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>11
+,p_name=>'Viajes por Conductor'
+,p_alias=>'VIAJES-POR-CONDUCTOR'
+,p_step_title=>'Viajes por Conductor'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20261026022622Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7868152445104390697)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026022622Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022622Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7862371602165604322)
+,p_plug_name=>'Evolucion de Viajes por Conductor'
+,p_static_id=>'evolucion-de-viajes-por-conductor'
+,p_parent_plug_id=>wwv_flow_imp.id(7868153460993390971)
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>60
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(7862371717491604323)
+,p_region_id=>wwv_flow_imp.id(7862371602165604322)
+,p_chart_type=>'line'
+,p_height=>'400'
+,p_lazy_loading=>false
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hide_and_show_behavior=>'withRescale'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'on'
+,p_legend_position=>'auto'
+,p_created_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(7862371882892604324)
+,p_chart_id=>wwv_flow_imp.id(7862371717491604323)
+,p_static_id=>'viajes-realizados_1'
+,p_seq=>10
+,p_name=>'Viajes Realizados'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    TO_CHAR(TRUNC(v.salida), ''YYYY-MM-DD'') AS label,',
+'    COUNT(*) AS value',
+'FROM viajes v',
+'INNER JOIN vehiculos vh',
+'    ON v.vehiculo = vh.placa',
+'INNER JOIN puntos p',
+'    ON v.punto = p.id',
+'WHERE v.estado = ''completado''',
+'  AND (',
+'      :P10_CONDUCTOR IS NULL',
+'      OR vh.estudiante = :P10_CONDUCTOR',
+'  )',
+'  AND (',
+'      :P10_LOCALIDAD IS NULL',
+'      OR p.localidad = :P10_LOCALIDAD',
+'  )',
+'  AND (',
+'      :P10_FECHA_INICIO IS NULL',
+'      OR v.salida >= TO_DATE(:P10_FECHA_INICIO, ''YYYY-MM-DD'')',
+'  )',
+'  AND (',
+'      :P10_FECHA_FIN IS NULL',
+'      OR v.salida < TO_DATE(:P10_FECHA_FIN, ''YYYY-MM-DD'') + 1',
+'  )',
+'GROUP BY TRUNC(v.salida)',
+'ORDER BY TRUNC(v.salida)',
+''))
+,p_ajax_items_to_submit=>'P11_CONDUCTOR,P11_LOCALIDAD,P11_FECHA_INICIO,P11_FECHA_FIN'
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_line_style=>'solid'
+,p_line_type=>'auto'
+,p_marker_rendered=>'auto'
+,p_marker_shape=>'auto'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>true
+,p_items_label_position=>'auto'
+,p_created_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862371902241604325)
+,p_chart_id=>wwv_flow_imp.id(7862371717491604323)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862372019673604326)
+,p_chart_id=>wwv_flow_imp.id(7862371717491604323)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7868153460993390971)
+,p_plug_name=>'Viajes por Conductor'
+,p_static_id=>'viajes-por-conductor'
+,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
+,p_plug_template=>2103954283454391425
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    e.cedula AS id_conductor,',
+'    e.nombre || '' '' || e.apellido AS conductor,',
+'    l.nombre AS localidad,',
+'    TRUNC(v.salida) AS fecha_viaje,',
+'    COUNT(*) AS total_viajes',
+'FROM viajes v',
+'INNER JOIN vehiculos vh',
+'    ON v.vehiculo = vh.placa',
+'INNER JOIN estudiantes e',
+'    ON vh.estudiante = e.cedula',
+'INNER JOIN puntos p',
+'    ON v.punto = p.id',
+'INNER JOIN localidades l',
+'    ON p.localidad = l.id',
+'WHERE v.estado = ''completado''',
+'  AND (',
+'      :P10_CONDUCTOR IS NULL',
+'      OR e.cedula = :P10_CONDUCTOR',
+'  )',
+'  AND (',
+'      :P10_LOCALIDAD IS NULL',
+'      OR l.id = :P10_LOCALIDAD',
+'  )',
+'  AND (',
+'      :P10_FECHA_INICIO IS NULL',
+'      OR v.salida >= TO_DATE(:P10_FECHA_INICIO, ''YYYY-MM-DD'')',
+'  )',
+'  AND (',
+'      :P10_FECHA_FIN IS NULL',
+'      OR v.salida < TO_DATE(:P10_FECHA_FIN, ''YYYY-MM-DD'') + 1',
+'  )',
+'GROUP BY',
+'    e.cedula,',
+'    e.nombre,',
+'    e.apellido,',
+'    l.nombre,',
+'    TRUNC(v.salida)',
+'ORDER BY fecha_viaje DESC, conductor',
+''))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(7868153502409390971)
+,p_max_row_count_message=>'The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.'
+,p_no_data_found_message=>'No data found.'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>7868153502409390971
+,p_created_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7868155111520390979)
+,p_db_column_name=>'CONDUCTOR'
+,p_display_order=>2
+,p_column_identifier=>'B'
+,p_column_label=>'Conductor'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7868155950976390981)
+,p_db_column_name=>'FECHA_VIAJE'
+,p_display_order=>4
+,p_column_identifier=>'D'
+,p_column_label=>'Fecha Viaje'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7868154714793390977)
+,p_db_column_name=>'ID_CONDUCTOR'
+,p_display_order=>1
+,p_column_identifier=>'A'
+,p_column_label=>'Id Conductor'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7868155561470390980)
+,p_db_column_name=>'LOCALIDAD'
+,p_display_order=>3
+,p_column_identifier=>'C'
+,p_column_label=>'Localidad'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(7868156397017390982)
+,p_db_column_name=>'TOTAL_VIAJES'
+,p_display_order=>5
+,p_column_identifier=>'E'
+,p_column_label=>'Total Viajes'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022625Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7862371537708604321)
+,p_button_sequence=>50
+,p_button_plug_id=>wwv_flow_imp.id(7868153460993390971)
+,p_button_name=>'FILTRAR_VIAJES'
+,p_static_id=>'filtrar-viajes'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Filtrar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023523Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862371158351604317)
+,p_name=>'P11_CONDUCTOR'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(7868153460993390971)
+,p_prompt=>'Conductor'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT DISTINCT',
+'    e.nombre || '' '' || e.apellido AS display_value,',
+'    e.cedula AS return_value',
+'FROM estudiantes e',
+'INNER JOIN vehiculos vh',
+'    ON e.cedula = vh.estudiante',
+'ORDER BY display_value',
+''))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'Todos los conductores'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026022847Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026022847Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862371478036604320)
+,p_name=>'P11_FECHA_FIN'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(7868153460993390971)
+,p_prompt=>'Fecha Final'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026023148Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023148Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862371353158604319)
+,p_name=>'P11_FECHA_INICIO'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(7868153460993390971)
+,p_prompt=>'Fecha Inicial'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026023101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023101Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862371280879604318)
+,p_name=>'P11_LOCALIDAD'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(7868153460993390971)
+,p_prompt=>'Localidad'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT nombre AS display_value,',
+'       id AS return_value',
+'FROM localidades',
+'ORDER BY nombre',
+''))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'Todas las localidades'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026023001Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023001Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00012
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>12
+,p_name=>'Dashboard Conductor'
+,p_alias=>'DASHBOARD-CONDUCTOR'
+,p_step_title=>'Dashboard Conductor'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'23'
+,p_created_on=>wwv_flow_imp.dz('20261026023832Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026025339Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7869274647128847075)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026023833Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026023833Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7862372136813604327)
+,p_plug_name=>'Indicadores del Conductor'
+,p_static_id=>'indicadores-del-conductor'
+,p_title=>'Indicadores del Conductor'
+,p_region_template_options=>'#DEFAULT#:t-CardsRegion--hideHeader js-addHiddenHeadingRoleDesc'
+,p_plug_template=>2076152157930740558
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'WITH viajes_conductor AS (',
+'    SELECT',
+'        v.id,',
+'        v.costo,',
+'        v.distancia,',
+'        v.salida,',
+'        v.llegada,',
+'        (',
+'            SELECT COUNT(*)',
+'            FROM reservas r',
+'            WHERE r.viaje = v.id',
+'              AND r.estado_reservas = ''aceptada''',
+'        ) AS pasajeros',
+'    FROM viajes v',
+'    INNER JOIN vehiculos vh',
+'        ON v.vehiculo = vh.placa',
+'    WHERE v.estado = ''completado''',
+'      AND EXISTS (',
+'          SELECT 1',
+'          FROM wheels_usuario_rol u',
+'          WHERE u.estudiante_cedula = vh.estudiante',
+'            AND UPPER(TRIM(u.apex_username)) =',
+'                UPPER(TRIM(:APP_USER))',
+'            AND u.rol IN (''CONDUCTOR'', ''AMBOS'')',
+'      )',
+'),',
+'resumen AS (',
+'    SELECT',
+'        NVL(SUM(pasajeros), 0) AS pasajeros,',
+'        NVL(',
+'            ROUND(SUM((llegada - salida) * 24), 1),',
+'            0',
+'        ) AS horas,',
+'        NVL(SUM(costo * pasajeros), 0) AS ingresos,',
+'        NVL(SUM(distancia), 0) AS kilometros',
+'    FROM viajes_conductor',
+')',
+'SELECT',
+'    1 AS orden,',
+'    ''Pasajeros Transportados'' AS titulo,',
+'    TO_CHAR(pasajeros) AS valor',
+'FROM resumen',
+'',
+'UNION ALL',
+'',
+'SELECT',
+'    2,',
+'    ''Tiempo Total'',',
+'    TO_CHAR(horas) || '' horas''',
+'FROM resumen',
+'',
+'UNION ALL',
+'',
+'SELECT',
+'    3,',
+'    ''Ingresos Generados'',',
+'    ''$ '' || TO_CHAR(ingresos)',
+'FROM resumen',
+'',
+'UNION ALL',
+'',
+'SELECT',
+'    4,',
+'    ''Distancia Recorrida'',',
+'    TO_CHAR(kilometros) || '' km''',
+'FROM resumen',
+'',
+'ORDER BY orden',
+''))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_CARDS'
+,p_plug_query_num_rows_type=>'SCROLL'
+,p_show_total_row_count=>false
+,p_created_on=>wwv_flow_imp.dz('20261026024819Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024819Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_card(
+ p_id=>wwv_flow_imp.id(7862372297925604328)
+,p_region_id=>wwv_flow_imp.id(7862372136813604327)
+,p_layout_type=>'GRID'
+,p_grid_column_count=>4
+,p_title_adv_formatting=>false
+,p_title_column_name=>'TITULO'
+,p_sub_title_adv_formatting=>false
+,p_body_adv_formatting=>false
+,p_body_column_name=>'VALOR'
+,p_second_body_adv_formatting=>false
+,p_media_adv_formatting=>false
+,p_updated_on=>wwv_flow_imp.dz('20261026024819Z')
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7862372396385604329)
+,p_plug_name=>'Ingresos Mensuales'
+,p_static_id=>'ingresos-mensuales'
+,p_title=>'Ingresos Mensuales'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20261026025338Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026025339Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(7862372494547604330)
+,p_region_id=>wwv_flow_imp.id(7862372396385604329)
+,p_chart_type=>'bar'
+,p_height=>'400'
+,p_lazy_loading=>false
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hide_and_show_behavior=>'withRescale'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'on'
+,p_legend_position=>'auto'
+,p_created_on=>wwv_flow_imp.dz('20261026025338Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026025339Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(7862372500587604331)
+,p_chart_id=>wwv_flow_imp.id(7862372494547604330)
+,p_static_id=>'ingresos-por-mes'
+,p_seq=>10
+,p_name=>'Ingresos por Mes'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    TO_CHAR(TRUNC(v.salida, ''MM''), ''YYYY-MM'')',
+'        AS label,',
+'    SUM(',
+'        v.costo * (',
+'            SELECT COUNT(*)',
+'            FROM reservas r',
+'            WHERE r.viaje = v.id',
+'              AND r.estado_reservas = ''aceptada''',
+'        )',
+'    ) AS value',
+'FROM viajes v',
+'INNER JOIN vehiculos vh',
+'    ON v.vehiculo = vh.placa',
+'WHERE v.estado = ''completado''',
+'  AND EXISTS (',
+'      SELECT 1',
+'      FROM wheels_usuario_rol u',
+'      WHERE u.estudiante_cedula = vh.estudiante',
+'        AND UPPER(TRIM(u.apex_username)) =',
+'            UPPER(TRIM(:APP_USER))',
+'        AND u.rol IN (''CONDUCTOR'', ''AMBOS'')',
+'  )',
+'GROUP BY TRUNC(v.salida, ''MM'')',
+'ORDER BY TRUNC(v.salida, ''MM'')',
+''))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>false
+,p_created_on=>wwv_flow_imp.dz('20261026025339Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026025339Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862372666994604332)
+,p_chart_id=>wwv_flow_imp.id(7862372494547604330)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20261026025339Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026025339Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862372778726604333)
+,p_chart_id=>wwv_flow_imp.id(7862372494547604330)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20261026025339Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026025339Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00013
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>13
+,p_name=>unistr('Registrar Veh\00EDculo')
+,p_alias=>unistr('REGISTRAR-VEH\00CDCULO')
+,p_step_title=>unistr('Registrar Veh\00EDculo')
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(7868720484248416620)
+,p_protection_level=>'C'
+,p_page_component_map=>'02'
+,p_created_on=>wwv_flow_imp.dz('20261026024059Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026024436Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_last_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7869424330576861746)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026024100Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024100Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7869425141741861924)
+,p_plug_name=>unistr('Registrar Veh\00EDculo')
+,p_static_id=>unistr('registrar-veh\00EDculo')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'TABLE'
+,p_query_table=>'VEHICULOS'
+,p_include_rowid_column=>false
+,p_is_editable=>true
+,p_edit_operations=>'i:u:d'
+,p_lost_update_check_type=>'VALUES'
+,p_plug_source_type=>'NATIVE_FORM'
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7869430609397861931)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_button_name=>'CANCEL'
+,p_static_id=>'cancel'
+,p_show_as_disabled=>false
+,p_button_action=>'REDIRECT_PAGE'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Cancel'
+,p_button_position=>'CLOSE'
+,p_button_redirect_url=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7869431992797861933)
+,p_button_sequence=>40
+,p_button_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_button_name=>'CREATE'
+,p_static_id=>'create'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Create'
+,p_button_position=>'CREATE'
+,p_button_condition=>'P13_PLACA'
+,p_button_condition_type=>'ITEM_IS_NULL'
+,p_database_action=>'INSERT'
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7869431122989861932)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_button_name=>'DELETE'
+,p_static_id=>'delete'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Delete'
+,p_button_position=>'DELETE'
+,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
+,p_confirm_style=>'danger'
+,p_button_condition_type=>'NEVER'
+,p_database_action=>'DELETE'
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024436Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7869431573170861933)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_button_name=>'SAVE'
+,p_static_id=>'save'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Apply Changes'
+,p_button_position=>'CHANGE'
+,p_button_condition=>'P13_PLACA'
+,p_button_condition_type=>'ITEM_IS_NOT_NULL'
+,p_database_action=>'UPDATE'
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(7869432372429861933)
+,p_branch_action=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_sequence=>1
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7869427752459861928)
+,p_name=>'P13_ANIO'
+,p_source_data_type=>'NUMBER'
+,p_is_required=>true
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_item_source_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_prompt=>'Anio'
+,p_source=>'ANIO'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>32
+,p_cMaxlength=>255
+,p_label_alignment=>'RIGHT'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7869428189976861928)
+,p_name=>'P13_CAPACIDAD'
+,p_source_data_type=>'NUMBER'
+,p_is_required=>true
+,p_item_sequence=>70
+,p_item_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_item_source_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_prompt=>'Capacidad'
+,p_source=>'CAPACIDAD'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>32
+,p_cMaxlength=>255
+,p_label_alignment=>'RIGHT'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7869426637434861926)
+,p_name=>'P13_COLOR'
+,p_source_data_type=>'VARCHAR2'
+,p_is_required=>true
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_item_source_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_prompt=>'Color'
+,p_source=>'COLOR'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>32
+,p_cMaxlength=>30
+,p_label_alignment=>'RIGHT'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7869427019750861927)
+,p_name=>'P13_ESTUDIANTE'
+,p_source_data_type=>'VARCHAR2'
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_item_source_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_item_default=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT estudiante_cedula FROM wheels_usuario_rol',
+'WHERE UPPER(TRIM(apex_username)) = UPPER(TRIM(:APP_USER))'))
+,p_item_default_type=>'SQL_QUERY'
+,p_source=>'ESTUDIANTE'
+,p_display_as=>'NATIVE_HIDDEN'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'value_protected', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024436Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7869425882120861925)
+,p_name=>'P13_MARCA'
+,p_source_data_type=>'VARCHAR2'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_item_source_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_prompt=>'Marca'
+,p_source=>'MARCA'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>32
+,p_cMaxlength=>50
+,p_label_alignment=>'RIGHT'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7869426224356861926)
+,p_name=>'P13_MODELO'
+,p_source_data_type=>'VARCHAR2'
+,p_is_required=>true
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_item_source_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_prompt=>'Modelo'
+,p_source=>'MODELO'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>32
+,p_cMaxlength=>50
+,p_label_alignment=>'RIGHT'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7869425420256861925)
+,p_name=>'P13_PLACA'
+,p_source_data_type=>'VARCHAR2'
+,p_is_primary_key=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_item_source_plug_id=>wwv_flow_imp.id(7869425141741861924)
+,p_prompt=>'Placa'
+,p_source=>'PLACA'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_protection_level=>'S'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024436Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(7869432725839861934)
+,p_process_sequence=>10
+,p_process_point=>'BEFORE_HEADER'
+,p_region_id=>wwv_flow_imp.id(7869425141741861924)
+,p_process_type=>'NATIVE_FORM_INIT'
+,p_process_name=>unistr('Initialize form Registrar Veh\00EDculo')
+,p_static_id=>unistr('initialize-form-registrar-veh\00EDculo')
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'current_row_total_item', '',
+  'next_primary_key_items', '',
+  'previous_primary_key_items', '')).to_clob
+,p_internal_uid=>7869432725839861934
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(7869433150308861935)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_region_id=>wwv_flow_imp.id(7869425141741861924)
+,p_process_type=>'NATIVE_FORM_DML'
+,p_process_name=>unistr('Process form Registrar Veh\00EDculo')
+,p_static_id=>unistr('process-form-registrar-veh\00EDculo')
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'lock_row', 'Y',
+  'prevent_lost_updates', 'Y',
+  'return_primary_keys_after_insert', 'Y',
+  'target_type', 'REGION_SOURCE')).to_clob
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_internal_uid=>7869433150308861935
+,p_created_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026024101Z')
+,p_created_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+,p_updated_by=>'S.FONSECAM2@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00014
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>14
+,p_name=>'Dashboard Pasajero'
+,p_alias=>'DASHBOARD-PASAJERO'
+,p_step_title=>'Dashboard Pasajero'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'23'
+,p_created_on=>wwv_flow_imp.dz('20261026025730Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7871673267244577486)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026025730Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026025730Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7862373049661604336)
+,p_plug_name=>'Gastos Mensuales'
+,p_static_id=>'gastos-mensuales'
+,p_title=>'Gastos Mensuales'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(7862373100998604337)
+,p_region_id=>wwv_flow_imp.id(7862373049661604336)
+,p_chart_type=>'bar'
+,p_height=>'400'
+,p_lazy_loading=>false
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hide_and_show_behavior=>'withRescale'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'on'
+,p_legend_position=>'auto'
+,p_created_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(7862373201122604338)
+,p_chart_id=>wwv_flow_imp.id(7862373100998604337)
+,p_static_id=>'gastos-por-mes'
+,p_seq=>10
+,p_name=>'Gastos por Mes'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    TO_CHAR(TRUNC(v.salida, ''MM''), ''YYYY-MM'')',
+'        AS label,',
+'    SUM(v.costo) AS value',
+'FROM reservas r',
+'INNER JOIN viajes v',
+'    ON r.viaje = v.id',
+'WHERE r.estado_reservas = ''aceptada''',
+'  AND v.estado = ''completado''',
+'  AND EXISTS (',
+'      SELECT 1',
+'      FROM wheels_usuario_rol u',
+'      WHERE u.estudiante_cedula = r.estudiante',
+'        AND UPPER(TRIM(u.apex_username)) =',
+'            UPPER(TRIM(:APP_USER))',
+'        AND u.rol IN (''PASAJERO'', ''AMBOS'')',
+'  )',
+'GROUP BY TRUNC(v.salida, ''MM'')',
+'ORDER BY TRUNC(v.salida, ''MM'')',
+''))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>false
+,p_created_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862373354455604339)
+,p_chart_id=>wwv_flow_imp.id(7862373100998604337)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(7862373429747604340)
+,p_chart_id=>wwv_flow_imp.id(7862373100998604337)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'auto'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026030141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7862372804711604334)
+,p_plug_name=>'Indicadores del Pasajero'
+,p_static_id=>'indicadores-del-pasajero'
+,p_title=>'Indicadores del Pasajero'
+,p_region_template_options=>'#DEFAULT#:t-CardsRegion--hideHeader js-addHiddenHeadingRoleDesc'
+,p_plug_template=>2076152157930740558
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'WITH viajes_pasajero AS (',
+'    SELECT',
+'        v.id,',
+'        v.costo,',
+'        v.distancia,',
+'        v.salida,',
+'        v.llegada,',
+'        l.nombre AS localidad',
+'    FROM reservas r',
+'    INNER JOIN viajes v',
+'        ON r.viaje = v.id',
+'    INNER JOIN puntos p',
+'        ON r.punto = p.id',
+'    INNER JOIN localidades l',
+'        ON p.localidad = l.id',
+'    WHERE r.estado_reservas = ''aceptada''',
+'      AND v.estado = ''completado''',
+'      AND EXISTS (',
+'          SELECT 1',
+'          FROM wheels_usuario_rol u',
+'          WHERE u.estudiante_cedula = r.estudiante',
+'            AND UPPER(TRIM(u.apex_username)) =',
+'                UPPER(TRIM(:APP_USER))',
+'            AND u.rol IN (''PASAJERO'', ''AMBOS'')',
+'      )',
+'),',
+'resumen AS (',
+'    SELECT',
+'        COUNT(*) AS total_viajes,',
+'        NVL(SUM(costo), 0) AS gasto_total,',
+'        NVL(ROUND(AVG(distancia), 2), 0)',
+'            AS distancia_promedio,',
+'        NVL(',
+'            ROUND(AVG((llegada - salida) * 24), 2),',
+'            0',
+'        ) AS tiempo_promedio',
+'    FROM viajes_pasajero',
+'),',
+'zona_frecuente AS (',
+'    SELECT',
+'        NVL(',
+'            MAX(localidad) KEEP (',
+'                DENSE_RANK FIRST',
+'                ORDER BY cantidad DESC, localidad',
+'            ),',
+'            ''Sin viajes''',
+'        ) AS localidad_frecuente',
+'    FROM (',
+'        SELECT localidad, COUNT(*) AS cantidad',
+'        FROM viajes_pasajero',
+'        GROUP BY localidad',
+'    )',
+')',
+'SELECT',
+'    1 AS orden,',
+'    ''Viajes Realizados'' AS titulo,',
+'    TO_CHAR(total_viajes) AS valor',
+'FROM resumen',
+'',
+'UNION ALL',
+'',
+'SELECT',
+'    2,',
+'    ''Localidad Mas Frecuente'',',
+'    localidad_frecuente',
+'FROM zona_frecuente',
+'',
+'UNION ALL',
+'',
+'SELECT',
+'    3,',
+'    ''Dinero Gastado'',',
+'    ''$ '' || TO_CHAR(gasto_total)',
+'FROM resumen',
+'',
+'UNION ALL',
+'',
+'SELECT',
+'    4,',
+'    ''Distancia Promedio'',',
+'    TO_CHAR(distancia_promedio) || '' km''',
+'FROM resumen',
+'',
+'UNION ALL',
+'',
+'SELECT',
+'    5,',
+'    ''Tiempo Promedio'',',
+'    TO_CHAR(tiempo_promedio) || '' horas''',
+'FROM resumen',
+'',
+'ORDER BY orden',
+''))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_CARDS'
+,p_plug_query_num_rows_type=>'SCROLL'
+,p_show_total_row_count=>false
+,p_created_on=>wwv_flow_imp.dz('20261026025938Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026025938Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_card(
+ p_id=>wwv_flow_imp.id(7862372954295604335)
+,p_region_id=>wwv_flow_imp.id(7862372804711604334)
+,p_layout_type=>'GRID'
+,p_grid_column_count=>4
+,p_title_adv_formatting=>false
+,p_title_column_name=>'TITULO'
+,p_sub_title_adv_formatting=>false
+,p_body_adv_formatting=>false
+,p_body_column_name=>'VALOR'
+,p_second_body_adv_formatting=>false
+,p_media_adv_formatting=>false
+,p_updated_on=>wwv_flow_imp.dz('20261026025938Z')
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00015
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>15
+,p_name=>'Registro de Conductor'
+,p_alias=>'REGISTRO-DE-CONDUCTOR'
+,p_step_title=>'Registro de Conductor'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'16'
+,p_created_on=>wwv_flow_imp.dz('20261026030525Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7871957025959625015)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026030525Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026030525Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7862373515613604341)
+,p_plug_name=>'Datos del Conductor'
+,p_static_id=>'datos-del-conductor'
+,p_title=>'Datos del Conductor'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7862374267582604348)
+,p_button_sequence=>70
+,p_button_plug_id=>wwv_flow_imp.id(7862373515613604341)
+,p_button_name=>'REGISTRAR_CONDUCTOR'
+,p_static_id=>'registrar-conductor'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Registrar Conductor'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862373801767604344)
+,p_name=>'P15_APELLIDO'
+,p_is_required=>true
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(7862373515613604341)
+,p_prompt=>'Apellido'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862373625823604342)
+,p_name=>'P15_CEDULA'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(7862373515613604341)
+,p_prompt=>'Documento de identidad'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862374092109604346)
+,p_name=>'P15_CELULAR'
+,p_is_required=>true
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(7862373515613604341)
+,p_prompt=>'Celular'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862373978130604345)
+,p_name=>'P15_CORREO'
+,p_is_required=>true
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(7862373515613604341)
+,p_prompt=>'Correo institucional'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862373729098604343)
+,p_name=>'P15_NOMBRE'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(7862373515613604341)
+,p_prompt=>'Nombre'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7862374116104604347)
+,p_name=>'P15_PROGRAMA'
+,p_is_required=>true
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(7862373515613604341)
+,p_prompt=>'Programa y universidad'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    p.nombre || '' - '' || u.nombre',
+'        AS display_value,',
+'    p.id AS return_value',
+'FROM programas p',
+'INNER JOIN universidades u',
+'    ON p.universidad = u.id',
+'ORDER BY u.nombre, p.nombre',
+''))
+,p_lov_display_null=>'YES'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(7862374323399604349)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Guardar Conductor'
+,p_static_id=>'guardar-conductor'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'DECLARE',
+'    v_cedula_actual',
+'        wheels_usuario_rol.estudiante_cedula%TYPE;',
+'    v_rol_actual',
+'        wheels_usuario_rol.rol%TYPE;',
+'    v_correo_actual estudiantes.correo%TYPE;',
+'    v_existe NUMBER;',
+'BEGIN',
+unistr('    -- Buscar si el usuario ya est\00E1 registrado'),
+'    BEGIN',
+'        SELECT estudiante_cedula, rol',
+'        INTO v_cedula_actual, v_rol_actual',
+'        FROM wheels_usuario_rol',
+'        WHERE UPPER(TRIM(apex_username)) =',
+'              UPPER(TRIM(:APP_USER));',
+'    EXCEPTION',
+'        WHEN NO_DATA_FOUND THEN',
+'            v_cedula_actual := NULL;',
+'            v_rol_actual := NULL;',
+'    END;',
+'',
+'    -- Evitar cambiar de documento a otro usuario',
+'    IF v_cedula_actual IS NOT NULL',
+'       AND v_cedula_actual <> :P15_CEDULA THEN',
+'        RAISE_APPLICATION_ERROR(',
+'            -20001,',
+'            ''El usuario ya tiene otro documento asociado.''',
+'        );',
+'    END IF;',
+'',
+'    -- Evitar asociar un documento de otro usuario',
+'    SELECT COUNT(*)',
+'    INTO v_existe',
+'    FROM wheels_usuario_rol',
+'    WHERE estudiante_cedula = :P15_CEDULA',
+'      AND UPPER(TRIM(apex_username)) <>',
+'          UPPER(TRIM(:APP_USER));',
+'',
+'    IF v_existe > 0 THEN',
+'        RAISE_APPLICATION_ERROR(',
+'            -20002,',
+'            ''Este documento pertenece a otro usuario.''',
+'        );',
+'    END IF;',
+'',
+'    -- Verificar si el estudiante ya existe',
+'    SELECT COUNT(*)',
+'    INTO v_existe',
+'    FROM estudiantes',
+'    WHERE cedula = :P15_CEDULA;',
+'',
+'    IF v_existe = 0 THEN',
+'',
+'        IF UPPER(TRIM(:P15_CORREO)) <>',
+'           UPPER(TRIM(:APP_USER)) THEN',
+'            RAISE_APPLICATION_ERROR(',
+'                -20003,',
+'                ''El correo debe coincidir con el usuario autenticado.''',
+'            );',
+'        END IF;',
+'',
+'        INSERT INTO estudiantes (',
+'            cedula,',
+'            nombre,',
+'            apellido,',
+'            correo,',
+'            celular,',
+'            programa',
+'        )',
+'        VALUES (',
+'            :P15_CEDULA,',
+'            :P15_NOMBRE,',
+'            :P15_APELLIDO,',
+'            :P15_CORREO,',
+'            :P15_CELULAR,',
+'            :P15_PROGRAMA',
+'        );',
+'',
+'    ELSE',
+'',
+'        -- Si el estudiante existe, verificar titularidad',
+'        IF v_cedula_actual IS NULL THEN',
+'            SELECT correo',
+'            INTO v_correo_actual',
+'            FROM estudiantes',
+'            WHERE cedula = :P15_CEDULA;',
+'',
+'            IF UPPER(TRIM(v_correo_actual)) <>',
+'               UPPER(TRIM(:APP_USER)) THEN',
+'                RAISE_APPLICATION_ERROR(',
+'                    -20004,',
+'                    ''No puede modificar los datos de otro estudiante.''',
+'                );',
+'            END IF;',
+'        END IF;',
+'',
+'        UPDATE estudiantes',
+'        SET nombre = :P15_NOMBRE,',
+'            apellido = :P15_APELLIDO,',
+'            correo = :P15_CORREO,',
+'            celular = :P15_CELULAR,',
+'            programa = :P15_PROGRAMA',
+'        WHERE cedula = :P15_CEDULA;',
+'',
+'    END IF;',
+'',
+'    -- Crear o actualizar el rol de conductor',
+'    IF v_cedula_actual IS NULL THEN',
+'',
+'        INSERT INTO wheels_usuario_rol (',
+'            apex_username,',
+'            estudiante_cedula,',
+'            rol',
+'        )',
+'        VALUES (',
+'            :APP_USER,',
+'            :P15_CEDULA,',
+'            ''CONDUCTOR''',
+'        );',
+'',
+'    ELSE',
+'',
+'        UPDATE wheels_usuario_rol',
+'        SET rol = CASE',
+'            WHEN rol IN (''PASAJERO'', ''AMBOS'')',
+'                THEN ''AMBOS''',
+'            ELSE ''CONDUCTOR''',
+'        END',
+'        WHERE UPPER(TRIM(apex_username)) =',
+'              UPPER(TRIM(:APP_USER));',
+'',
+'    END IF;',
+'END;',
+''))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(7862374267582604348)
+,p_process_success_message=>unistr('Conductor registrado correctamente. Contin\00FAe con el registro de su veh\00EDculo.')
+,p_internal_uid=>7862374323399604349
+,p_created_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031404Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00016
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>16
+,p_name=>'Publicar Viaje'
+,p_alias=>'PUBLICAR-VIAJE'
+,p_step_title=>'Publicar Viaje'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'16'
+,p_created_on=>wwv_flow_imp.dz('20261026031748Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7876188981236699312)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026031748Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026031748Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7862374470472604350)
+,p_plug_name=>'Datos del Viaje'
+,p_static_id=>'datos-del-viaje'
+,p_title=>'Datos del Viaje'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7875450891134087811)
+,p_button_sequence=>110
+,p_button_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_button_name=>'PUBLICAR_VIAJE'
+,p_static_id=>'publicar-viaje'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Publicar Viaje'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875450588695087808)
+,p_name=>'P16_COSTO'
+,p_item_sequence=>80
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>'Precio por pasajero'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875450775035087810)
+,p_name=>'P16_DESCRIPCION'
+,p_item_sequence=>100
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>unistr('Direcci\00F3n o referencia del origen')
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXTAREA'
+,p_cSize=>30
+,p_cHeight=>5
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'auto_height', 'N',
+  'character_counter', 'N',
+  'resizable', 'Y',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875450637365087809)
+,p_name=>'P16_DISTANCIA'
+,p_item_sequence=>90
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>'Distancia estimada (km)'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875450393474087806)
+,p_name=>'P16_LLEGADA'
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>'Fecha y hora estimada de llegada'
+,p_format_mask=>'YYYY-MM-DD HH24:MI'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'Y',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875450413288087807)
+,p_name=>'P16_OFRECIDOS'
+,p_item_sequence=>70
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>'Cupos disponibles'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875450095941087803)
+,p_name=>'P16_PUNTO'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>'Punto de Origen'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    p.nombre || '' - '' || p.direccion AS display_value,',
+'    p.id AS return_value',
+'FROM puntos p',
+'INNER JOIN ruta_puntos rp',
+'    ON rp.punto = p.id',
+'WHERE rp.ruta = :P16_RUTA',
+'ORDER BY rp.orden',
+''))
+,p_lov_display_null=>'YES'
+,p_lov_cascade_parent_items=>'P16_RUTA'
+,p_ajax_optimize_refresh=>'Y'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875449975099087802)
+,p_name=>'P16_RUTA'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>'Ruta y Paradas'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    ''Ruta '' || r.id || '': '' ||',
+'    (',
+'        SELECT LISTAGG(p.nombre, '' - '')',
+'               WITHIN GROUP (ORDER BY rp.orden)',
+'        FROM ruta_puntos rp',
+'        INNER JOIN puntos p ON p.id = rp.punto',
+'        WHERE rp.ruta = r.id',
+'    ) AS display_value,',
+'    r.id AS return_value',
+'FROM ruta r',
+'WHERE EXISTS (',
+'    SELECT 1',
+'    FROM ruta_puntos rp',
+'    WHERE rp.ruta = r.id',
+')',
+'ORDER BY r.id',
+''))
+,p_lov_display_null=>'YES'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875450226562087805)
+,p_name=>'P16_SALIDA'
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>'Fecha y hora de salida'
+,p_format_mask=>'YYYY-MM-DD HH24:MI'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'Y',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875450125772087804)
+,p_name=>'P16_SENTIDO'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>'Sentido del Viaje'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT DISTINCT',
+'    sentido AS display_value,',
+'    sentido AS return_value',
+'FROM viajes',
+'WHERE sentido IS NOT NULL',
+'ORDER BY sentido',
+''))
+,p_lov_display_null=>'YES'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875449879232087801)
+,p_name=>'P16_VEHICULO'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(7862374470472604350)
+,p_prompt=>'Mi Vehiculo'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    vh.placa || '' - '' || vh.marca || '' '' ||',
+'    vh.modelo AS display_value,',
+'    vh.placa AS return_value',
+'FROM vehiculos vh',
+'INNER JOIN wheels_usuario_rol u',
+'    ON u.estudiante_cedula = vh.estudiante',
+'WHERE UPPER(TRIM(u.apex_username)) =',
+'      UPPER(TRIM(:APP_USER))',
+'  AND u.rol IN (''CONDUCTOR'', ''AMBOS'')',
+'ORDER BY vh.placa',
+''))
+,p_lov_display_null=>'YES'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(7875450991132087812)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Guardar Viaje'
+,p_static_id=>'guardar-viaje'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'DECLARE',
+'    v_salida DATE;',
+'    v_llegada DATE;',
+'    v_capacidad NUMBER;',
+'    v_universidad NUMBER;',
+'    v_existe NUMBER;',
+'BEGIN',
+'    -- Convertir fechas',
+'    v_salida := TO_DATE(',
+'        :P16_SALIDA,',
+'        ''YYYY-MM-DD HH24:MI''',
+'    );',
+'',
+'    v_llegada := TO_DATE(',
+'        :P16_LLEGADA,',
+'        ''YYYY-MM-DD HH24:MI''',
+'    );',
+'',
+'    -- Comprobar las fechas',
+'    IF v_salida <= SYSDATE THEN',
+'        RAISE_APPLICATION_ERROR(',
+'            -20001,',
+'            ''La salida debe ser una fecha futura.''',
+'        );',
+'    END IF;',
+'',
+'    IF v_llegada <= v_salida THEN',
+'        RAISE_APPLICATION_ERROR(',
+'            -20002,',
+'            ''La llegada debe ser posterior a la salida.''',
+'        );',
+'    END IF;',
+'',
+unistr('    -- Verificar que el veh\00EDculo sea del conductor'),
+'    SELECT vh.capacidad, pr.universidad',
+'    INTO v_capacidad, v_universidad',
+'    FROM vehiculos vh',
+'    INNER JOIN estudiantes e',
+'        ON e.cedula = vh.estudiante',
+'    INNER JOIN programas pr',
+'        ON pr.id = e.programa',
+'    INNER JOIN wheels_usuario_rol u',
+'        ON u.estudiante_cedula = e.cedula',
+'    WHERE vh.placa = :P16_VEHICULO',
+'      AND UPPER(TRIM(u.apex_username)) =',
+'          UPPER(TRIM(:APP_USER))',
+'      AND u.rol IN (''CONDUCTOR'', ''AMBOS'');',
+'',
+'    -- Validar los cupos',
+'    IF :P16_OFRECIDOS IS NULL',
+'       OR :P16_OFRECIDOS <= 0',
+'       OR :P16_OFRECIDOS > v_capacidad',
+'       OR :P16_OFRECIDOS <> TRUNC(:P16_OFRECIDOS) THEN',
+'',
+'        RAISE_APPLICATION_ERROR(',
+'            -20003,',
+unistr('            ''La cantidad de cupos no es v\00E1lida.'''),
+'        );',
+'    END IF;',
+'',
+'    -- Validar precio y distancia',
+'    IF :P16_COSTO IS NULL',
+'       OR :P16_COSTO < 0',
+'       OR :P16_DISTANCIA IS NULL',
+'       OR :P16_DISTANCIA <= 0 THEN',
+'',
+'        RAISE_APPLICATION_ERROR(',
+'            -20004,',
+unistr('            ''El precio o la distancia no son v\00E1lidos.'''),
+'        );',
+'    END IF;',
+'',
+'    -- Verificar que el origen pertenezca a la ruta',
+'    SELECT COUNT(*)',
+'    INTO v_existe',
+'    FROM ruta_puntos',
+'    WHERE ruta = :P16_RUTA',
+'      AND punto = :P16_PUNTO;',
+'',
+'    IF v_existe = 0 THEN',
+'        RAISE_APPLICATION_ERROR(',
+'            -20005,',
+'            ''El punto de origen no pertenece a la ruta.''',
+'        );',
+'    END IF;',
+'',
+'    -- Registrar el viaje',
+'    INSERT INTO viajes (',
+'        id,',
+'        salida,',
+'        sentido,',
+'        ofrecidos,',
+'        costo,',
+'        estado,',
+'        descripcion,',
+'        distancia,',
+'        llegada,',
+'        vehiculo,',
+'        universidad,',
+'        ruta,',
+'        punto',
+'    )',
+'    SELECT',
+'        NVL(MAX(id), 0) + 1,',
+'        v_salida,',
+'        :P16_SENTIDO,',
+'        :P16_OFRECIDOS,',
+'        :P16_COSTO,',
+'        ''programado'',',
+'        :P16_DESCRIPCION,',
+'        :P16_DISTANCIA,',
+'        v_llegada,',
+'        :P16_VEHICULO,',
+'        v_universidad,',
+'        :P16_RUTA,',
+'        :P16_PUNTO',
+'    FROM viajes;',
+'',
+'EXCEPTION',
+'    WHEN NO_DATA_FOUND THEN',
+'        RAISE_APPLICATION_ERROR(',
+'            -20006,',
+unistr('            ''Debes registrar un veh\00EDculo propio antes de publicar viajes.'''),
+'        );',
+'END;',
+''))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(7875450891134087811)
+,p_process_success_message=>unistr('\00A1Viaje publicado correctamente! Ya est\00E1 disponible para recibir solicitudes de cupo.')
+,p_internal_uid=>7875450991132087812
+,p_created_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033141Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00017
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>17
+,p_name=>'Actualizar Estado del Viaje'
+,p_alias=>'ACTUALIZAR-ESTADO-DEL-VIAJE'
+,p_step_title=>'Actualizar Estado del Viaje'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'16'
+,p_created_on=>wwv_flow_imp.dz('20261026033408Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7878393341102180587)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261026033408Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033408Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(7875451053774087813)
+,p_plug_name=>'Cambiar Estado del Viaje'
+,p_static_id=>'cambiar-estado-del-viaje'
+,p_title=>'Cambiar Estado del Viaje'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(7875451310565087816)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_imp.id(7875451053774087813)
+,p_button_name=>'ACTUALIZAR_ESTADO'
+,p_static_id=>'actualizar-estado'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Actualizar Estado'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875451211826087815)
+,p_name=>'P17_NUEVO_ESTADO'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(7875451053774087813)
+,p_prompt=>'Nuevo Estado'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT ''En curso'' AS display_value,',
+'       ''en curso'' AS return_value',
+'FROM dual',
+'',
+'UNION ALL',
+'',
+'SELECT ''Completado'',',
+'       ''completado''',
+'FROM dual',
+'',
+'UNION ALL',
+'',
+'SELECT ''Cancelado'',',
+'       ''cancelado''',
+'FROM dual',
+''))
+,p_lov_display_null=>'YES'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(7875451176716087814)
+,p_name=>'P17_VIAJE'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(7875451053774087813)
+,p_prompt=>'Seleccionar viaje'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'SELECT',
+'    ''Viaje '' || v.id || '' - '' ||',
+'    TO_CHAR(v.salida, ''DD/MM/YYYY HH24:MI'') ||',
+'    '' - '' || v.estado AS display_value,',
+'    v.id AS return_value',
+'FROM viajes v',
+'INNER JOIN vehiculos vh',
+'    ON v.vehiculo = vh.placa',
+'INNER JOIN wheels_usuario_rol u',
+'    ON u.estudiante_cedula = vh.estudiante',
+'WHERE UPPER(TRIM(u.apex_username)) =',
+'      UPPER(TRIM(:APP_USER))',
+'  AND u.rol IN (''CONDUCTOR'', ''AMBOS'')',
+'  AND v.estado IN (''programado'', ''en curso'')',
+'ORDER BY v.salida DESC',
+''))
+,p_lov_display_null=>'YES'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(7875451458155087817)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Actualizar Estado'
+,p_static_id=>'actualizar-estado'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'DECLARE',
+'    v_estado_actual viajes.estado%TYPE;',
+'    v_salida viajes.salida%TYPE;',
+'    v_viaje viajes.id%TYPE;',
+'BEGIN',
+'    v_viaje := TO_NUMBER(:P17_VIAJE);',
+'',
+'    -- Obtener el viaje y verificar que sea',
+'    -- propiedad del conductor autenticado',
+'    SELECT v.estado, v.salida',
+'    INTO v_estado_actual, v_salida',
+'    FROM viajes v',
+'    INNER JOIN vehiculos vh',
+'        ON v.vehiculo = vh.placa',
+'    INNER JOIN wheels_usuario_rol u',
+'        ON u.estudiante_cedula = vh.estudiante',
+'    WHERE v.id = v_viaje',
+'      AND UPPER(TRIM(u.apex_username)) =',
+'          UPPER(TRIM(:APP_USER))',
+'      AND u.rol IN (''CONDUCTOR'', ''AMBOS'')',
+'    FOR UPDATE OF v.estado;',
+'',
+'    -- Impedir cambios en viajes finalizados',
+'    IF v_estado_actual IN (',
+'        ''completado'', ''cancelado''',
+'    ) THEN',
+'        RAISE_APPLICATION_ERROR(',
+'            -20001,',
+'            ''Este viaje ya no puede cambiar de estado.''',
+'        );',
+'    END IF;',
+'',
+'    -- Validar la secuencia de estados',
+'    IF v_estado_actual = ''programado''',
+'       AND :P17_NUEVO_ESTADO = ''en curso'' THEN',
+'',
+'        UPDATE viajes',
+'        SET estado = ''en curso''',
+'        WHERE id = v_viaje;',
+'',
+'    ELSIF v_estado_actual = ''en curso''',
+'       AND :P17_NUEVO_ESTADO = ''completado'' THEN',
+'',
+'        UPDATE viajes',
+'        SET estado = ''completado''',
+'        WHERE id = v_viaje;',
+'',
+'    ELSIF v_estado_actual IN (',
+'        ''programado'', ''en curso''',
+'    )',
+'       AND :P17_NUEVO_ESTADO = ''cancelado'' THEN',
+'',
+unistr('        -- Verificar las dos horas de anticipaci\00F3n'),
+'        IF v_salida < SYSDATE + 2/24 THEN',
+'            RAISE_APPLICATION_ERROR(',
+'                -20002,',
+'                ''Solo puedes cancelar el viaje con al menos dos horas de anticipacion.''',
+'            );',
+'        END IF;',
+'',
+'        -- Cancelar el viaje',
+'        UPDATE viajes',
+'        SET estado = ''cancelado''',
+'        WHERE id = v_viaje;',
+'',
+'        -- Cancelar las solicitudes relacionadas',
+'        UPDATE reservas',
+'        SET estado_reservas = ''cancelada''',
+'        WHERE viaje = v_viaje',
+'          AND estado_reservas IN (',
+'              ''pendiente'', ''aceptada''',
+'          );',
+'',
+'    ELSE',
+'        RAISE_APPLICATION_ERROR(',
+'            -20003,',
+'            ''La transicion de estados no esta permitida.''',
+'        );',
+'    END IF;',
+'',
+'EXCEPTION',
+'    WHEN NO_DATA_FOUND THEN',
+'        RAISE_APPLICATION_ERROR(',
+'            -20004,',
+'            ''El viaje no existe o no pertenece al conductor.''',
+'        );',
+'END;',
+''))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(7875451310565087816)
+,p_process_success_message=>unistr('El estado del viaje se actualiz\00F3 correctamente.')
+,p_internal_uid=>7875451458155087817
+,p_created_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_updated_on=>wwv_flow_imp.dz('20261026033814Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00018
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>18
+,p_name=>unistr('Mis Rese\00F1as')
+,p_alias=>unistr('MIS-RESE\00D1AS')
+,p_step_title=>unistr('Mis Rese\00F1as')
+,p_autocomplete_on_off=>'OFF'
+,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'(() => {',
+'',
+'    const API = "https://proyecto-entrega-3-wheelsalpes-grupo-4.onrender.com";',
+'',
+'    const $ = id => document.getElementById(id);',
+'',
+'    let pasajero = "";',
+'    let historial = [];',
+'',
+'    function escapar(valor) {',
+'        const div = document.createElement("div");',
+'        div.textContent = valor ?? "";',
+'        return div.innerHTML;',
+'    }',
+'',
+'    function mensaje(texto, error = false) {',
+'        $("mensaje-resenas").textContent = texto;',
+'        $("mensaje-resenas").style.color =',
+'            error ? "#c62828" : "#238636";',
+'    }',
+'',
+'    async function peticion(ruta, metodo = "GET", datos = null) {',
+'',
+'        const opciones = {',
+'            method: metodo',
+'        };',
+'',
+'        if (datos !== null) {',
+'            opciones.headers = {',
+'                "Content-Type": "application/json"',
+'            };',
+'            opciones.body = JSON.stringify(datos);',
+'        }',
+'',
+'        const respuesta = await fetch(API + ruta, opciones);',
+'        const resultado = await respuesta.json();',
+'',
+'        if (!respuesta.ok) {',
+'            throw new Error(',
+'                typeof resultado.detail === "string"',
+'                    ? resultado.detail',
+'                    : JSON.stringify(resultado.detail || resultado)',
+'            );',
+'        }',
+'',
+'        return resultado;',
+'    }',
+'',
+'    function limpiarFormulario() {',
+'',
+'        $("resena-id").value = "";',
+'        $("resena-viaje").disabled = false;',
+'        $("resena-viaje").value = "";',
+'        $("resena-calificacion").value = "5";',
+'        $("resena-comentario").value = "";',
+'',
+'        $("titulo-formulario-resena").textContent =',
+unistr('            "Crear nueva rese\00F1a";'),
+'',
+'        $("guardar-resena").textContent =',
+unistr('            "Publicar rese\00F1a";'),
+'',
+'        $("cancelar-edicion").style.display = "none";',
+'    }',
+'',
+'    async function cargarDatos() {',
+'',
+'        try {',
+'',
+'            const cedula = $("resena-cedula").value.trim();',
+'',
+'            if (!cedula) {',
+unistr('                mensaje("Ingresa la c\00E9dula del pasajero.", true);'),
+'                return;',
+'            }',
+'',
+'            pasajero = "";',
+'            historial = [];',
+'            limpiarFormulario();',
+'',
+'            $("lista-resenas").textContent = "Cargando...";',
+'            $("resena-viaje").replaceChildren();',
+'',
+unistr('            mensaje("Consultando informaci\00F3n...");'),
+'',
+'            const [viajes, resenas] = await Promise.all([',
+'                peticion(',
+'                    "/pasajeros/" +',
+'                    encodeURIComponent(cedula) +',
+'                    "/pendientes"',
+'                ),',
+'                peticion(',
+'                    "/pasajeros/" +',
+'                    encodeURIComponent(cedula) +',
+'                    "/resenas"',
+'                )',
+'            ]);',
+'',
+'            pasajero = cedula;',
+'            historial = resenas;',
+'',
+'            const selector = $("resena-viaje");',
+'',
+'            selector.replaceChildren(',
+'                new Option("Selecciona un viaje", "")',
+'            );',
+'',
+'            viajes.forEach(v => {',
+'',
+'                const fecha = new Date(v.fecha)',
+'                    .toLocaleDateString("es-CO");',
+'',
+'                selector.add(new Option(',
+'                    "Viaje " + v.viaje_id +',
+'                    " - " + v.conductor +',
+'                    " - " + fecha,',
+'                    v.viaje_id',
+'                ));',
+'',
+'            });',
+'',
+'            mostrarHistorial();',
+'',
+'            mensaje(',
+'                "Consulta exitosa. " +',
+'                viajes.length + " viajes pendientes y " +',
+unistr('                resenas.length + " rese\00F1as registradas."'),
+'            );',
+'',
+'        } catch (error) {',
+'',
+'            $("lista-resenas").textContent =',
+'                "No se pudo consultar el historial.";',
+'',
+'            mensaje(error.message, true);',
+'',
+'        }',
+'',
+'    }',
+'',
+'    function mostrarHistorial() {',
+'',
+'        const contenedor = $("lista-resenas");',
+'',
+'        if (!historial.length) {',
+'            contenedor.textContent =',
+unistr('                "No tienes rese\00F1as registradas.";'),
+'            return;',
+'        }',
+'',
+'        contenedor.innerHTML = historial.map((r, i) => {',
+'',
+'            const fecha = new Date(r.fecha_creacion)',
+'                .toLocaleDateString("es-CO");',
+'',
+unistr('            const estrellas = "\2605".repeat('),
+'                Math.max(0, Math.min(5, Number(r.calificacion) || 0))',
+'            );',
+'',
+'            const botones = r.estado !== "eliminada"',
+'                ? `',
+'                    <button type="button"',
+'                            class="t-Button editar-resena"',
+'                            data-indice="${i}">',
+'                        Editar',
+'                    </button>',
+'',
+'                    <button type="button"',
+'                            class="t-Button eliminar-resena"',
+'                            data-indice="${i}">',
+'                        Eliminar',
+'                    </button>',
+'                  `',
+'                : "";',
+'',
+'            return `',
+'                <div style="border:1px solid #ccc;',
+'                            border-radius:8px;',
+'                            padding:16px;',
+'                            margin-bottom:12px;">',
+'',
+'                    <h3>${escapar(r.conductor)}</h3>',
+'',
+'                    <p>Viaje: ${escapar(r.viaje_id)}',
+'                       | Fecha: ${escapar(fecha)}</p>',
+'',
+'                    <p style="color:#d99b00;font-size:22px;">',
+'                        ${estrellas}',
+'                    </p>',
+'',
+'                    <p>${escapar(r.comentario)}</p>',
+'',
+'                    <p>',
+'                        <strong>Estado:</strong>',
+'                        ${escapar(r.estado)}',
+'                    </p>',
+'',
+'                    <p>',
+'                        <strong>Respuesta del conductor:</strong>',
+'                        ${r.tiene_respuesta',
+'                            ? escapar(r.respuesta)',
+'                            : "Sin respuesta"}',
+'                    </p>',
+'',
+'                    ${botones}',
+'',
+'                </div>',
+'            `;',
+'',
+'        }).join("");',
+'',
+'        contenedor.querySelectorAll(".editar-resena")',
+'            .forEach(boton => {',
+'',
+'                boton.addEventListener("click", () => {',
+'                    editar(Number(boton.dataset.indice));',
+'                });',
+'',
+'            });',
+'',
+'        contenedor.querySelectorAll(".eliminar-resena")',
+'            .forEach(boton => {',
+'',
+'                boton.addEventListener("click", () => {',
+'                    eliminar(Number(boton.dataset.indice));',
+'                });',
+'',
+'            });',
+'',
+'    }',
+'',
+'    function editar(indice) {',
+'',
+'        const r = historial[indice];',
+'',
+'        $("resena-id").value = r.id;',
+'        $("resena-viaje").disabled = true;',
+'',
+'        $("resena-calificacion").value = r.calificacion;',
+'        $("resena-comentario").value = r.comentario;',
+'',
+'        $("titulo-formulario-resena").textContent =',
+unistr('            "Editar rese\00F1a";'),
+'',
+'        $("guardar-resena").textContent =',
+'            "Guardar cambios";',
+'',
+'        $("cancelar-edicion").style.display =',
+'            "inline-block";',
+'',
+'        $("titulo-formulario-resena").scrollIntoView({',
+'            behavior: "smooth"',
+'        });',
+'',
+'    }',
+'',
+'    async function guardar() {',
+'',
+'        try {',
+'',
+'            if (!pasajero ||',
+'                pasajero !== $("resena-cedula").value.trim()) {',
+'',
+unistr('                mensaje("Consulta primero tus rese\00F1as.", true);'),
+'                return;',
+'',
+'            }',
+'',
+'            const id = $("resena-id").value;',
+'',
+'            const calificacion = Number(',
+'                $("resena-calificacion").value',
+'            );',
+'',
+'            const comentario =',
+'                $("resena-comentario").value.trim();',
+'',
+'            if (!comentario) {',
+'                mensaje("Escribe un comentario.", true);',
+'                return;',
+'            }',
+'',
+'            const datos = {',
+'                pasajero_cedula: pasajero,',
+'                calificacion: calificacion,',
+'                comentario: comentario',
+'            };',
+'',
+'            if (id) {',
+'',
+'                await peticion(',
+'                    "/resenas/" + encodeURIComponent(id),',
+'                    "PUT",',
+'                    datos',
+'                );',
+'',
+'            } else {',
+'',
+'                const viaje = $("resena-viaje").value;',
+'',
+'                if (!viaje) {',
+'                    mensaje("Selecciona un viaje.", true);',
+'                    return;',
+'                }',
+'',
+'                datos.viaje_id = Number(viaje);',
+'',
+'                await peticion("/resenas", "POST", datos);',
+'',
+'            }',
+'',
+'            limpiarFormulario();',
+'',
+'            await cargarDatos();',
+'',
+'            mensaje(',
+'                id',
+unistr('                    ? "Rese\00F1a actualizada correctamente."'),
+unistr('                    : "Rese\00F1a publicada correctamente."'),
+'            );',
+'',
+'        } catch (error) {',
+'',
+'            mensaje(error.message, true);',
+'',
+'        }',
+'',
+'    }',
+'',
+'    async function eliminar(indice) {',
+'',
+'        const r = historial[indice];',
+'',
+'        if (!r || !pasajero ||',
+'            pasajero !== $("resena-cedula").value.trim()) {',
+unistr('            mensaje("Consulta nuevamente tus rese\00F1as.", true);'),
+'            return;',
+'        }',
+'',
+unistr('        if (!confirm("\00BFDeseas eliminar esta rese\00F1a?")) {'),
+'            return;',
+'        }',
+'',
+'        try {',
+'',
+'            await peticion(',
+'                "/resenas/" + encodeURIComponent(r.id) +',
+'                "?pasajero_cedula=" +',
+'                encodeURIComponent(pasajero),',
+'                "DELETE"',
+'            );',
+'',
+'            await cargarDatos();',
+'',
+unistr('            mensaje("Rese\00F1a eliminada correctamente.");'),
+'',
+'        } catch (error) {',
+'',
+'            mensaje(error.message, true);',
+'',
+'        }',
+'',
+'    }',
+'',
+'    $("cargar-resenas").addEventListener(',
+'        "click", cargarDatos',
+'    );',
+'',
+'    $("guardar-resena").addEventListener(',
+'        "click", guardar',
+'    );',
+'',
+'    $("cancelar-edicion").addEventListener(',
+'        "click", limpiarFormulario',
+'    );',
+'',
+'})();'))
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'11'
+,p_created_on=>wwv_flow_imp.dz('20261202021903Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202023257Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19573329591618336032)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202021903Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202021903Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(1978576818846398624)
+,p_plug_name=>unistr('Gesti\00F3n de Rese\00F1as')
+,p_static_id=>unistr('gesti\00F3n-de-rese\00F1as')
+,p_title=>unistr('Gesti\00F3n de Rese\00F1as')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'<div id="mis-resenas">',
+'',
+unistr('    <h2>Mis rese\00F1as de viajes</h2>'),
+'',
+'    <p>Califica a los conductores de tus viajes completados',
+unistr('       y consulta el historial de tus rese\00F1as.</p>'),
+'',
+'    <div style="padding:20px; border:1px solid #ccc;',
+'                border-radius:8px; margin-bottom:20px;">',
+'',
+unistr('        <h3>Consultar mis rese\00F1as</h3>'),
+'',
+unistr('        <label for="resena-cedula">C\00E9dula del pasajero</label>'),
+'',
+'        <input type="text" id="resena-cedula"',
+'               class="apex-item-text"',
+unistr('               placeholder="Ingresa tu c\00E9dula">'),
+'',
+'        <button type="button" id="cargar-resenas"',
+'                class="t-Button t-Button--hot">',
+'            Consultar',
+'        </button>',
+'',
+'    </div>',
+'',
+'    <div style="padding:20px; border:1px solid #ccc;',
+'                border-radius:8px; margin-bottom:20px;">',
+'',
+unistr('        <h3 id="titulo-formulario-resena">Crear nueva rese\00F1a</h3>'),
+'',
+'        <input type="hidden" id="resena-id">',
+'',
+'        <label for="resena-viaje">Viaje completado</label>',
+'',
+'        <select id="resena-viaje"',
+'                class="apex-item-select"',
+'                style="display:block;width:100%;margin-bottom:15px;">',
+'            <option value="">Consulta primero tus viajes</option>',
+'        </select>',
+'',
+unistr('        <label for="resena-calificacion">Calificaci\00F3n</label>'),
+'',
+'        <select id="resena-calificacion"',
+'                class="apex-item-select"',
+'                style="display:block;margin-bottom:15px;">',
+unistr('            <option value="5">\2605\2605\2605\2605\2605 - 5</option>'),
+unistr('            <option value="4">\2605\2605\2605\2605 - 4</option>'),
+unistr('            <option value="3">\2605\2605\2605 - 3</option>'),
+unistr('            <option value="2">\2605\2605 - 2</option>'),
+unistr('            <option value="1">\2605 - 1</option>'),
+'        </select>',
+'',
+'        <label for="resena-comentario">Comentario</label>',
+'',
+'        <textarea id="resena-comentario"',
+'                  class="apex-item-textarea"',
+'                  rows="4" maxlength="1000"',
+'                  placeholder="Describe tu experiencia..."',
+'                  style="display:block;width:100%;margin-bottom:15px;"></textarea>',
+'',
+'        <button type="button" id="guardar-resena"',
+'                class="t-Button t-Button--hot">',
+unistr('            Publicar rese\00F1a'),
+'        </button>',
+'',
+'        <button type="button" id="cancelar-edicion"',
+'                class="t-Button" style="display:none;">',
+unistr('            Cancelar edici\00F3n'),
+'        </button>',
+'',
+'    </div>',
+'',
+'    <div id="mensaje-resenas" role="status"',
+'         style="margin-bottom:15px;"></div>',
+'',
+unistr('    <h3>Historial de mis rese\00F1as</h3>'),
+'',
+'    <div id="lista-resenas">',
+unistr('        Consulta tus rese\00F1as para comenzar.'),
+'    </div>',
+'',
+'</div>'))
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202023200Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202023200Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00019
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>19
+,p_name=>unistr('Perfil P\00FAblico de Reputaci\00F3n')
+,p_alias=>unistr('PERFIL-P\00DABLICO-DE-REPUTACI\00D3N')
+,p_step_title=>unistr('Perfil P\00FAblico de Reputaci\00F3n')
+,p_autocomplete_on_off=>'OFF'
+,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'(() => {',
+'',
+'    const API = "https://proyecto-entrega-3-wheelsalpes-grupo-4.onrender.com";',
+'',
+'    const $ = id => document.getElementById(id);',
+'',
+'    let pagina = 1;',
+'    let totalPaginas = 1;',
+'    let conductor = "";',
+'    let orden = "fecha";',
+'',
+'    function escapar(valor) {',
+'        const div = document.createElement("div");',
+'        div.textContent = valor ?? "";',
+'        return div.innerHTML;',
+'    }',
+'',
+'    function mensaje(texto, error = false) {',
+'        $("p19-mensaje").textContent = texto;',
+'        $("p19-mensaje").style.color =',
+'            error ? "#c62828" : "#238636";',
+'    }',
+'',
+'    async function peticion(ruta) {',
+'',
+'        const respuesta = await fetch(API + ruta);',
+'        const datos = await respuesta.json();',
+'',
+'        if (!respuesta.ok) {',
+'            throw new Error(',
+'                typeof datos.detail === "string"',
+'                    ? datos.detail',
+'                    : JSON.stringify(datos.detail || datos)',
+'            );',
+'        }',
+'',
+'        return datos;',
+'    }',
+'',
+'    async function cargarConductores() {',
+'',
+'        try {',
+'',
+'            const datos = await peticion("/catalogos");',
+'',
+'            const selector = $("p19-conductor");',
+'',
+'            selector.replaceChildren(',
+'                new Option("Selecciona un conductor", "")',
+'            );',
+'',
+'            datos.conductores.forEach(c => {',
+'',
+'                selector.add(',
+'                    new Option(c.nombre, c.cedula)',
+'                );',
+'',
+'            });',
+'',
+'            mensaje("Conductores cargados correctamente.");',
+'',
+'        } catch (error) {',
+'',
+'            mensaje(error.message, true);',
+'',
+'        }',
+'',
+'    }',
+'',
+'    async function consultar() {',
+'',
+'        try {',
+'',
+'            if (!conductor) {',
+'                mensaje("Selecciona un conductor.", true);',
+'                return;',
+'            }',
+'',
+unistr('            mensaje("Consultando rese\00F1as...");'),
+'',
+'            $("p19-consultar").disabled = true;',
+'            $("p19-anterior").disabled = true;',
+'            $("p19-siguiente").disabled = true;',
+'',
+'            const ruta =',
+'                "/conductores/" +',
+'                encodeURIComponent(conductor) +',
+'                "/resenas?orden=" +',
+'                encodeURIComponent(orden) +',
+'                "&pagina=" + pagina +',
+'                "&tamano=10";',
+'',
+'            const datos = await peticion(ruta);',
+'',
+'            pagina = datos.pagina;',
+'            totalPaginas = datos.paginas;',
+'',
+'            $("p19-resumen").style.display = "block";',
+'',
+'            $("p19-nombre").textContent =',
+'                datos.conductor;',
+'',
+'            $("p19-promedio").textContent =',
+'                datos.promedio !== null',
+unistr('                    ? "\2605 " + Number(datos.promedio).toFixed(2) + " / 5"'),
+'                    : "Sin calificaciones";',
+'',
+'            $("p19-total").textContent = datos.total;',
+'',
+'            mostrarResenas(datos.resenas);',
+'',
+'            $("p19-paginacion").style.display = "flex";',
+'',
+'            $("p19-numero-pagina").textContent =',
+unistr('                "P\00E1gina " + pagina +'),
+'                " de " + totalPaginas;',
+'',
+'            $("p19-anterior").disabled =',
+'                pagina <= 1;',
+'',
+'            $("p19-siguiente").disabled =',
+'                pagina >= totalPaginas;',
+'',
+'            mensaje(',
+'                "Consulta exitosa. " +',
+unistr('                datos.total + " rese\00F1as publicadas."'),
+'            );',
+'',
+'        } catch (error) {',
+'',
+'            $("p19-resumen").style.display = "none";',
+'            $("p19-paginacion").style.display = "none";',
+'            $("p19-lista").textContent =',
+unistr('                "No se pudieron cargar las rese\00F1as.";'),
+'',
+'            mensaje(error.message, true);',
+'',
+'        } finally {',
+'',
+'            $("p19-consultar").disabled = false;',
+'',
+'        }',
+'',
+'    }',
+'',
+'    function mostrarResenas(resenas) {',
+'',
+'        const lista = $("p19-lista");',
+'',
+'        if (!resenas.length) {',
+'',
+'            lista.textContent =',
+unistr('                "Este conductor todav\00EDa no tiene rese\00F1as publicadas.";'),
+'',
+'            return;',
+'        }',
+'',
+'        lista.innerHTML = resenas.map(r => {',
+'',
+'            const fecha = new Date(r.fecha_creacion)',
+'                .toLocaleDateString("es-CO");',
+'',
+unistr('            const estrellas = "\2605".repeat('),
+'                Math.max(0, Math.min(5, Number(r.calificacion) || 0))',
+'            );',
+'',
+'            return `',
+'                <div style="border:1px solid #ccc;',
+'                            border-radius:8px;',
+'                            padding:20px;',
+'                            margin-bottom:15px;">',
+'',
+'                    <h3>${escapar(r.pasajero)}</h3>',
+'',
+'                    ${r.destacada',
+unistr('                        ? ''<p style="color:#238636;"><strong>Rese\00F1a destacada</strong></p>'''),
+'                        : ""}',
+'',
+'                    <p>Fecha: ${escapar(fecha)}</p>',
+'',
+'                    <p style="color:#d99b00;font-size:24px;">',
+'                        ${estrellas}',
+'                    </p>',
+'',
+'                    <p>${escapar(r.comentario)}</p>',
+'',
+'                    <p>',
+unistr('                        <strong>Votos \00FAtiles:</strong>'),
+'                        ${escapar(r.votos_utiles)}',
+'                    </p>',
+'',
+'                    ${r.respuesta',
+'                        ? `',
+'                            <div style="background:#f4f4f4;',
+'                                        border-radius:6px;',
+'                                        padding:15px;">',
+'                                <strong>Respuesta del conductor:</strong>',
+'                                <p>${escapar(r.respuesta.texto)}</p>',
+'                            </div>',
+'                          `',
+'                        : ""}',
+'',
+'                </div>',
+'            `;',
+'',
+'        }).join("");',
+'',
+'    }',
+'',
+'    $("p19-consultar").addEventListener("click", () => {',
+'',
+'        conductor = $("p19-conductor").value;',
+'        orden = $("p19-orden").value;',
+'        pagina = 1;',
+'',
+'        consultar();',
+'',
+'    });',
+'',
+'    $("p19-anterior").addEventListener("click", () => {',
+'',
+'        if (pagina > 1) {',
+'            pagina--;',
+'            consultar();',
+'        }',
+'',
+'    });',
+'',
+'    $("p19-siguiente").addEventListener("click", () => {',
+'',
+'        if (pagina < totalPaginas) {',
+'            pagina++;',
+'            consultar();',
+'        }',
+'',
+'    });',
+'',
+'    cargarConductores();',
+'',
+'})();'))
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_page_is_public_y_n=>'Y'
+,p_protection_level=>'C'
+,p_page_component_map=>'11'
+,p_created_on=>wwv_flow_imp.dz('20261202025621Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202030412Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19583520635433865501)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202025622Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202025622Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(1978576940577398625)
+,p_plug_name=>unistr('Rese\00F1as del Conductor')
+,p_static_id=>unistr('rese\00F1as-del-conductor')
+,p_title=>unistr('Rese\00F1as del Conductor')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'<div id="perfil-reputacion">',
+'',
+unistr('    <h2>Reputaci\00F3n de conductores</h2>'),
+'',
+'    <p>Consulta las calificaciones y experiencias',
+'       de otros pasajeros de Wheels Alpes.</p>',
+'',
+'    <div style="border:1px solid #ccc;padding:20px;',
+'                border-radius:8px;margin-bottom:20px;">',
+'',
+'        <label for="p19-conductor">Conductor</label>',
+'',
+'        <select id="p19-conductor"',
+'                class="apex-item-select"',
+'                style="display:block;width:100%;margin-bottom:15px;">',
+'            <option value="">Cargando conductores...</option>',
+'        </select>',
+'',
+unistr('        <label for="p19-orden">Ordenar rese\00F1as por</label>'),
+'',
+'        <select id="p19-orden"',
+'                class="apex-item-select"',
+'                style="display:block;margin-bottom:15px;">',
+unistr('            <option value="fecha">M\00E1s recientes</option>'),
+unistr('            <option value="utilidad">M\00E1s \00FAtiles</option>'),
+'        </select>',
+'',
+'        <button type="button" id="p19-consultar"',
+'                class="t-Button t-Button--hot">',
+unistr('            Consultar rese\00F1as'),
+'        </button>',
+'',
+'    </div>',
+'',
+'    <div id="p19-mensaje" role="status"',
+'         style="margin-bottom:15px;"></div>',
+'',
+'    <div id="p19-resumen"',
+'         style="display:none;border:1px solid #ccc;',
+'                border-radius:8px;padding:20px;margin-bottom:20px;">',
+'',
+'        <h2 id="p19-nombre"></h2>',
+'',
+'        <div style="display:flex;gap:50px;flex-wrap:wrap;">',
+'',
+'            <div>',
+unistr('                <p>Calificaci\00F3n promedio</p>'),
+'                <h2 id="p19-promedio"',
+'                    style="color:#d99b00;"></h2>',
+'            </div>',
+'',
+'            <div>',
+unistr('                <p>Total de rese\00F1as</p>'),
+'                <h2 id="p19-total"></h2>',
+'            </div>',
+'',
+'        </div>',
+'',
+'    </div>',
+'',
+unistr('    <h3>Rese\00F1as publicadas</h3>'),
+'',
+'    <div id="p19-lista">',
+unistr('        Selecciona un conductor para consultar sus rese\00F1as.'),
+'    </div>',
+'',
+'    <div id="p19-paginacion"',
+'         style="display:none;align-items:center;',
+'                justify-content:center;gap:20px;margin-top:20px;">',
+'',
+'        <button type="button" id="p19-anterior"',
+'                class="t-Button">',
+'            Anterior',
+'        </button>',
+'',
+'        <span id="p19-numero-pagina"></span>',
+'',
+'        <button type="button" id="p19-siguiente"',
+'                class="t-Button">',
+'            Siguiente',
+'        </button>',
+'',
+'    </div>',
+'',
+'</div>'))
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202025710Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202030213Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00020
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>20
+,p_name=>unistr('Gesti\00F3n de Reputaci\00F3n del Conductor')
+,p_alias=>unistr('GESTI\00D3N-DE-REPUTACI\00D3N-DEL-CONDUCTOR')
+,p_step_title=>unistr('Gesti\00F3n de Reputaci\00F3n del Conductor')
+,p_autocomplete_on_off=>'OFF'
+,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'(() => {',
+'',
+'    const API = "https://proyecto-entrega-3-wheelsalpes-grupo-4.onrender.com";',
+'',
+'    const $ = id => document.getElementById(id);',
+'',
+'    let conductor = "";',
+'    let pendientes = [];',
+'    let historial = [];',
+'',
+'    function escapar(valor) {',
+'        const div = document.createElement("div");',
+'        div.textContent = valor ?? "";',
+'        return div.innerHTML;',
+'    }',
+'',
+'    function mensaje(texto, error = false) {',
+'        $("p20-mensaje").textContent = texto;',
+'        $("p20-mensaje").style.color =',
+'            error ? "#c62828" : "#238636";',
+'    }',
+'',
+'    async function peticion(ruta, metodo = "GET", datos = null) {',
+'',
+'        const opciones = { method: metodo };',
+'',
+'        if (datos !== null) {',
+'            opciones.headers = {',
+'                "Content-Type": "application/json"',
+'            };',
+'',
+'            opciones.body = JSON.stringify(datos);',
+'        }',
+'',
+'        const respuesta = await fetch(API + ruta, opciones);',
+'        const resultado = await respuesta.json();',
+'',
+'        if (!respuesta.ok) {',
+'            throw new Error(',
+'                typeof resultado.detail === "string"',
+'                    ? resultado.detail',
+'                    : JSON.stringify(resultado.detail || resultado)',
+'            );',
+'        }',
+'',
+'        return resultado;',
+'    }',
+'',
+'    async function cargarConductores() {',
+'',
+'        try {',
+'',
+'            const datos = await peticion("/catalogos");',
+'',
+'            const selector = $("p20-conductor");',
+'',
+'            selector.replaceChildren(',
+'                new Option("Selecciona un conductor", "")',
+'            );',
+'',
+'            datos.conductores.forEach(c => {',
+'                selector.add(',
+'                    new Option(c.nombre, c.cedula)',
+'                );',
+'            });',
+'',
+'            mensaje("Conductores cargados correctamente.");',
+'',
+'        } catch (error) {',
+'            mensaje(error.message, true);',
+'        }',
+'',
+'    }',
+'',
+'    async function cargarDatos() {',
+'',
+'        try {',
+'',
+'            const seleccionado = $("p20-conductor").value;',
+'',
+'            if (!seleccionado) {',
+'                mensaje("Selecciona un conductor.", true);',
+'                return false;',
+'            }',
+'',
+'            conductor = "";',
+'            pendientes = [];',
+'            historial = [];',
+'',
+'            $("p20-viaje").replaceChildren(',
+'                new Option("Cargando viajes...", "")',
+'            );',
+'',
+'            $("p20-historial").textContent = "Cargando...";',
+'            $("p20-total").textContent = "";',
+'',
+'            const orden = $("p20-orden").value;',
+'',
+unistr('            mensaje("Consultando informaci\00F3n...");'),
+'',
+'            const [viajes, resenas] = await Promise.all([',
+'',
+'                peticion(',
+'                    "/conductores/" +',
+'                    encodeURIComponent(seleccionado) +',
+'                    "/pendientes"',
+'                ),',
+'',
+'                peticion(',
+'                    "/conductores/" +',
+'                    encodeURIComponent(seleccionado) +',
+'                    "/historial?orden=" +',
+'                    encodeURIComponent(orden)',
+'                )',
+'',
+'            ]);',
+'',
+'            conductor = seleccionado;',
+'            pendientes = viajes;',
+'            historial = resenas;',
+'',
+'            const selector = $("p20-viaje");',
+'',
+'            selector.replaceChildren(',
+'                new Option("Selecciona un viaje y pasajero", "")',
+'            );',
+'',
+'            pendientes.forEach((v, i) => {',
+'',
+'                const fecha = new Date(v.fecha)',
+'                    .toLocaleDateString("es-CO");',
+'',
+'                selector.add(new Option(',
+'                    "Viaje " + v.viaje_id +',
+'                    " - " + v.pasajero +',
+'                    " - " + fecha,',
+'                    i',
+'                ));',
+'',
+'            });',
+'',
+'            mostrarHistorial();',
+'',
+'            mensaje(',
+'                "Consulta exitosa. " +',
+'                pendientes.length +',
+'                " pasajeros pendientes de calificar y " +',
+'                historial.length +',
+unistr('                " rese\00F1as recibidas."'),
+'            );',
+'',
+'            return true;',
+'',
+'        } catch (error) {',
+'',
+'            $("p20-viaje").replaceChildren(',
+'                new Option("No se pudieron cargar los viajes", "")',
+'            );',
+'',
+'            $("p20-historial").textContent =',
+'                "No se pudo consultar el historial.";',
+'',
+'            mensaje(error.message, true);',
+'',
+'            return false;',
+'',
+'        }',
+'',
+'    }',
+'',
+'    function mostrarHistorial() {',
+'',
+'        const contenedor = $("p20-historial");',
+'',
+'        $("p20-total").textContent =',
+unistr('            "Total de rese\00F1as recibidas: " + historial.length;'),
+'',
+'        if (!historial.length) {',
+'',
+'            contenedor.textContent =',
+unistr('                "No hay rese\00F1as registradas.";'),
+'',
+'            return;',
+'',
+'        }',
+'',
+'        contenedor.innerHTML = historial.map((r, i) => {',
+'',
+'            const fecha = new Date(r.fecha_creacion)',
+'                .toLocaleDateString("es-CO");',
+'',
+unistr('            const estrellas = "\2605".repeat('),
+'                Math.max(0, Math.min(5, Number(r.calificacion) || 0))',
+'            );',
+'',
+'            const colorEstado =',
+'                r.estado === "eliminada"',
+'                    ? "#c62828"',
+'                    : "#238636";',
+'',
+'            const acciones = r.estado !== "eliminada"',
+'                ? `',
+'                    <button type="button"',
+'                            class="t-Button p20-responder"',
+'                            data-indice="${i}">',
+'                        ${r.respondida',
+'                            ? "Editar respuesta"',
+'                            : "Responder"}',
+'                    </button>',
+'',
+'                    <button type="button"',
+'                            class="t-Button p20-eliminar"',
+'                            data-indice="${i}">',
+unistr('                        Eliminar rese\00F1a'),
+'                    </button>',
+'',
+'                    <button type="button"',
+'                            class="t-Button p20-destacar"',
+'                            data-indice="${i}">',
+'                        ${r.estado === "destacada"',
+'                            ? "Quitar destacado"',
+'                            : "Destacar"}',
+'                    </button>',
+'                  `',
+'                : "";',
+'',
+'            return `',
+'                <div style="border:1px solid #ccc;',
+'                            border-radius:8px;',
+'                            padding:18px;',
+'                            margin-bottom:15px;">',
+'',
+'                    <h3>${escapar(r.pasajero)}</h3>',
+'',
+'                    <p>',
+'                        Viaje: ${escapar(r.viaje_id)}',
+'                        | Fecha: ${escapar(fecha)}',
+'                    </p>',
+'',
+'                    <p style="color:#d99b00;font-size:24px;">',
+'                        ${estrellas}',
+'                    </p>',
+'',
+'                    <p>${escapar(r.comentario)}</p>',
+'',
+'                    <p>',
+'                        <strong>Estado:</strong>',
+'                        <span style="color:${colorEstado};">',
+'                            ${escapar(r.estado)}',
+'                        </span>',
+'                    </p>',
+'',
+'                    <p>',
+'                        <strong>Respuesta:</strong>',
+'                        ${r.respondida',
+'                            ? escapar(r.respuesta)',
+'                            : "Sin respuesta"}',
+'                    </p>',
+'',
+'                    ${acciones}',
+'',
+'                </div>',
+'            `;',
+'',
+'        }).join("");',
+'',
+'        contenedor.querySelectorAll(".p20-responder")',
+'            .forEach(b => {',
+'',
+'                b.addEventListener("click", () => {',
+'                    responder(Number(b.dataset.indice));',
+'                });',
+'',
+'            });',
+'',
+'        contenedor.querySelectorAll(".p20-eliminar")',
+'            .forEach(b => {',
+'',
+'                b.addEventListener("click", () => {',
+'                    eliminar(Number(b.dataset.indice));',
+'                });',
+'',
+'            });',
+'',
+'        contenedor.querySelectorAll(".p20-destacar")',
+'            .forEach(b => {',
+'',
+'                b.addEventListener("click", () => {',
+'                    destacar(Number(b.dataset.indice));',
+'                });',
+'',
+'            });',
+'',
+'    }',
+'',
+'    function conductorValido() {',
+'',
+'        if (!conductor ||',
+'            conductor !== $("p20-conductor").value) {',
+'',
+'            mensaje(',
+unistr('                "Consulta primero la informaci\00F3n del conductor.",'),
+'                true',
+'            );',
+'',
+'            return false;',
+'',
+'        }',
+'',
+'        return true;',
+'',
+'    }',
+'',
+'    // RF6 - Calificar pasajero',
+'',
+'    async function calificar() {',
+'',
+'        try {',
+'',
+'            if (!conductorValido()) return;',
+'',
+'            const indice = $("p20-viaje").value;',
+'',
+'            if (indice === "") {',
+'',
+'                mensaje("Selecciona un viaje y pasajero.", true);',
+'',
+'                return;',
+'',
+'            }',
+'',
+'            const viaje = pendientes[Number(indice)];',
+'',
+'            if (!viaje) {',
+unistr('                mensaje("Viaje no v\00E1lido.", true);'),
+'                return;',
+'            }',
+'',
+'            const comentario =',
+'                $("p20-comentario").value.trim();',
+'',
+'            const datos = {',
+'',
+'                viaje_id: Number(viaje.viaje_id),',
+'',
+'                conductor_cedula: conductor,',
+'',
+'                pasajero_cedula: viaje.pasajero_cedula,',
+'',
+'                puntuacion: Number(',
+'                    $("p20-puntuacion").value',
+'                )',
+'',
+'            };',
+'',
+'            if (comentario) {',
+'                datos.comentario = comentario;',
+'            }',
+'',
+'            $("p20-calificar").disabled = true;',
+'',
+'            await peticion(',
+'                "/calificaciones",',
+'                "POST",',
+'                datos',
+'            );',
+'',
+'            $("p20-comentario").value = "";',
+'            $("p20-puntuacion").value = "5";',
+'',
+'            const actualizado = await cargarDatos();',
+'',
+'            if (actualizado) {',
+unistr('                mensaje("Calificaci\00F3n registrada correctamente.");'),
+'            } else {',
+'                mensaje(',
+unistr('                    "Calificaci\00F3n registrada, pero no se pudo actualizar la vista.",'),
+'                    true',
+'                );',
+'            }',
+'',
+'        } catch (error) {',
+'',
+'            mensaje(error.message, true);',
+'',
+'        } finally {',
+'',
+'            $("p20-calificar").disabled = false;',
+'',
+'        }',
+'',
+'    }',
+'',
+unistr('    // RF7 - Responder rese\00F1a'),
+'',
+'    async function responder(indice) {',
+'',
+'        if (!conductorValido()) return;',
+'',
+'        const r = historial[indice];',
+'',
+'        if (!r) return;',
+'',
+'        const texto = prompt(',
+unistr('            "Escribe la respuesta p\00FAblica a esta rese\00F1a:",'),
+'            r.respuesta || ""',
+'        );',
+'',
+'        if (texto === null) return;',
+'',
+'        if (!texto.trim() || texto.trim().length > 1000) {',
+'',
+'            mensaje(',
+'                "La respuesta debe contener entre 1 y 1000 caracteres.",',
+'                true',
+'            );',
+'',
+'            return;',
+'',
+'        }',
+'',
+'        try {',
+'',
+'            await peticion(',
+'                "/resenas/" +',
+'                encodeURIComponent(r.id) +',
+'                "/respuesta",',
+'                "PUT",',
+'                {',
+'                    conductor_cedula: conductor,',
+'                    texto: texto.trim()',
+'                }',
+'            );',
+'',
+'            if (await cargarDatos()) {',
+'                mensaje("Respuesta guardada correctamente.");',
+'            }',
+'',
+'        } catch (error) {',
+'',
+'            mensaje(error.message, true);',
+'',
+'        }',
+'',
+'    }',
+'',
+unistr('    // RF8 - Eliminar rese\00F1a'),
+'',
+'    async function eliminar(indice) {',
+'',
+'        if (!conductorValido()) return;',
+'',
+'        const r = historial[indice];',
+'',
+'        if (!r) return;',
+'',
+'        const motivo = prompt(',
+unistr('            "Indica el motivo de eliminaci\00F3n de la rese\00F1a:"'),
+'        );',
+'',
+'        if (motivo === null) return;',
+'',
+'        if (!motivo.trim() || motivo.trim().length > 300) {',
+'            mensaje("Escribe un motivo de hasta 300 caracteres.", true);',
+'            return;',
+'        }',
+'',
+unistr('        if (!confirm("\00BFConfirmas la eliminaci\00F3n de esta rese\00F1a?")) {'),
+'            return;',
+'        }',
+'',
+'        try {',
+'',
+'            await peticion(',
+'                "/resenas/" +',
+'                encodeURIComponent(r.id) +',
+'                "/eliminar",',
+'                "POST",',
+'                {',
+'                    conductor_cedula: conductor,',
+'                    motivo: motivo.trim()',
+'                }',
+'            );',
+'',
+'            if (await cargarDatos()) {',
+unistr('                mensaje("Rese\00F1a eliminada correctamente.");'),
+'            }',
+'',
+'        } catch (error) {',
+'',
+'            mensaje(error.message, true);',
+'',
+'        }',
+'',
+'    }',
+'',
+'    // Cambiar estado destacado',
+'',
+'    async function destacar(indice) {',
+'',
+'        if (!conductorValido()) return;',
+'',
+'        const r = historial[indice];',
+'',
+'        if (!r) return;',
+'',
+'        try {',
+'',
+'            await peticion(',
+'                "/resenas/" +',
+'                encodeURIComponent(r.id) +',
+'                "/destacar",',
+'                "PUT",',
+'                {',
+'                    conductor_cedula: conductor,',
+'                    destacar: r.estado !== "destacada"',
+'                }',
+'            );',
+'',
+'            if (await cargarDatos()) {',
+'                mensaje("Estado actualizado correctamente.");',
+'            }',
+'',
+'        } catch (error) {',
+'',
+'            mensaje(error.message, true);',
+'',
+'        }',
+'',
+'    }',
+'',
+'    $("p20-consultar").addEventListener(',
+'        "click", cargarDatos',
+'    );',
+'',
+'    $("p20-calificar").addEventListener(',
+'        "click", calificar',
+'    );',
+'',
+'    $("p20-ordenar").addEventListener(',
+'        "click", cargarDatos',
+'    );',
+'',
+'    cargarConductores();',
+'',
+'})();'))
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'11'
+,p_created_on=>wwv_flow_imp.dz('20261202031628Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202031946Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19589438791740680572)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202031628Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202031628Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(1978577002203398626)
+,p_plug_name=>unistr('Gesti\00F3n del Conductor')
+,p_static_id=>unistr('gesti\00F3n-del-conductor')
+,p_title=>unistr('Gesti\00F3n del Conductor')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'<div id="gestion-conductor">',
+'',
+unistr('    <h2>Gesti\00F3n de reputaci\00F3n del conductor</h2>'),
+'',
+unistr('    <p>Califica a tus pasajeros y administra las rese\00F1as'),
+'       recibidas durante tus viajes.</p>',
+'',
+'    <div style="border:1px solid #ccc;border-radius:8px;',
+'                padding:20px;margin-bottom:20px;">',
+'',
+'        <h3>Seleccionar conductor</h3>',
+'',
+'        <label for="p20-conductor">Conductor</label>',
+'',
+'        <select id="p20-conductor"',
+'                class="apex-item-select"',
+'                style="display:block;width:100%;margin-bottom:15px;">',
+'            <option value="">Cargando conductores...</option>',
+'        </select>',
+'',
+'        <button type="button" id="p20-consultar"',
+'                class="t-Button t-Button--hot">',
+unistr('            Consultar informaci\00F3n'),
+'        </button>',
+'',
+'    </div>',
+'',
+'    <div style="border:1px solid #ccc;border-radius:8px;',
+'                padding:20px;margin-bottom:20px;">',
+'',
+'        <h3>Calificar pasajero (RF6)</h3>',
+'',
+'        <label for="p20-viaje">Viaje y pasajero</label>',
+'',
+'        <select id="p20-viaje"',
+'                class="apex-item-select"',
+'                style="display:block;width:100%;margin-bottom:15px;">',
+'            <option value="">Selecciona primero un conductor</option>',
+'        </select>',
+'',
+unistr('        <label for="p20-puntuacion">Calificaci\00F3n</label>'),
+'',
+'        <select id="p20-puntuacion"',
+'                class="apex-item-select"',
+'                style="display:block;margin-bottom:15px;">',
+unistr('            <option value="5">\2605\2605\2605\2605\2605 - 5</option>'),
+unistr('            <option value="4">\2605\2605\2605\2605 - 4</option>'),
+unistr('            <option value="3">\2605\2605\2605 - 3</option>'),
+unistr('            <option value="2">\2605\2605 - 2</option>'),
+unistr('            <option value="1">\2605 - 1</option>'),
+'        </select>',
+'',
+'        <label for="p20-comentario">',
+'            Comentario (opcional)',
+'        </label>',
+'',
+'        <textarea id="p20-comentario"',
+'                  class="apex-item-textarea"',
+'                  rows="3" maxlength="280"',
+'                  placeholder="Describe tu experiencia con el pasajero..."',
+'                  style="display:block;width:100%;margin-bottom:15px;"></textarea>',
+'',
+'        <button type="button" id="p20-calificar"',
+'                class="t-Button t-Button--hot">',
+unistr('            Registrar calificaci\00F3n'),
+'        </button>',
+'',
+'    </div>',
+'',
+'    <div id="p20-mensaje" role="status"',
+'         style="margin-bottom:20px;"></div>',
+'',
+'    <div style="border:1px solid #ccc;border-radius:8px;',
+'                padding:20px;margin-bottom:20px;">',
+'',
+unistr('        <h3>Historial de rese\00F1as recibidas (RF9)</h3>'),
+'',
+'        <label for="p20-orden">Ordenar por</label>',
+'',
+'        <select id="p20-orden"',
+'                class="apex-item-select">',
+unistr('            <option value="fecha">M\00E1s recientes</option>'),
+unistr('            <option value="calificacion">Mayor calificaci\00F3n</option>'),
+'        </select>',
+'',
+'        <button type="button" id="p20-ordenar"',
+'                class="t-Button">',
+'            Aplicar orden',
+'        </button>',
+'',
+'        <p id="p20-total"></p>',
+'',
+'        <div id="p20-historial">',
+unistr('            Selecciona un conductor para consultar sus rese\00F1as.'),
+'        </div>',
+'',
+'    </div>',
+'',
+'</div>'))
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202031728Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202031912Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00021
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>21
+,p_name=>unistr('Consultas de Reputaci\00F3n')
+,p_alias=>unistr('CONSULTAS-DE-REPUTACI\00D3N')
+,p_step_title=>unistr('Consultas de Reputaci\00F3n')
+,p_autocomplete_on_off=>'OFF'
+,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'(() => {',
+'',
+'    const API = "https://proyecto-entrega-3-wheelsalpes-grupo-4.onrender.com";',
+'',
+'    const $ = id => document.getElementById(id);',
+'',
+'    function escapar(valor) {',
+'        const div = document.createElement("div");',
+'        div.textContent = valor ?? "";',
+'        return div.innerHTML;',
+'    }',
+'',
+'    function numero(valor) {',
+'        return valor == null',
+'            ? "Sin datos"',
+'            : Number(valor).toFixed(2);',
+'    }',
+'',
+'    async function peticion(ruta) {',
+'',
+'        const respuesta = await fetch(API + ruta);',
+'        const datos = await respuesta.json();',
+'',
+'        if (!respuesta.ok) {',
+'            throw new Error(',
+'                typeof datos.detail === "string"',
+'                    ? datos.detail',
+'                    : JSON.stringify(datos.detail || datos)',
+'            );',
+'        }',
+'',
+'        return datos;',
+'    }',
+'',
+'    function convertirSelector(id, opciones, texto) {',
+'',
+'        const anterior = $(id);',
+'        const selector = document.createElement("select");',
+'',
+'        selector.id = id;',
+'        selector.className = "apex-item-select";',
+'',
+'        selector.add(new Option(texto, ""));',
+'',
+'        opciones.forEach(o => {',
+'            selector.add(new Option(o.nombre, o.valor));',
+'        });',
+'',
+'        anterior.replaceWith(selector);',
+'    }',
+'',
+'    function tabla(encabezados, filas) {',
+'',
+'        if (!filas.length) {',
+'            return "<p>No se encontraron resultados.</p>";',
+'        }',
+'',
+'        return `',
+'            <div style="overflow-x:auto;margin-top:20px;">',
+'                <table class="t-Report-report"',
+'                       style="width:100%;border-collapse:collapse;">',
+'',
+'                    <thead>',
+'                        <tr style="background:#303030;color:white;">',
+'                            ${encabezados.map(e => `',
+'                                <th style="padding:12px;text-align:left;">',
+'                                    ${escapar(e)}',
+'                                </th>',
+'                            `).join("")}',
+'                        </tr>',
+'                    </thead>',
+'',
+'                    <tbody>',
+'                        ${filas.map((fila, i) => `',
+'                            <tr style="background:${i % 2 === 0',
+'                                ? "#f5f5f5"',
+'                                : "#ffffff"};color:#222;">',
+'                                ${fila.map(c => `',
+'                                    <td style="padding:12px;border-bottom:1px solid #ddd;">',
+'                                        ${escapar(c)}',
+'                                    </td>',
+'                                `).join("")}',
+'                            </tr>',
+'                        `).join("")}',
+'                    </tbody>',
+'',
+'                </table>',
+'            </div>',
+'        `;',
+'    }',
+'',
+'    function error(id, e) {',
+'        $(id).textContent = "Error: " + e.message;',
+'        $(id).style.color = "#c62828";',
+'    }',
+'',
+'    async function cargarCatalogos() {',
+'',
+'        try {',
+'',
+'            const datos = await peticion("/catalogos");',
+'',
+'            convertirSelector(',
+'                "rfc1_zona",',
+'                datos.zonas.map(z => ({',
+'                    nombre: z.nombre,',
+'                    valor: z.id',
+'                })),',
+'                "Todas las zonas"',
+'            );',
+'',
+'            convertirSelector(',
+'                "rfc2_conductor",',
+'                datos.conductores.map(c => ({',
+'                    nombre: c.nombre,',
+'                    valor: c.cedula',
+'                })),',
+'                "Selecciona un conductor"',
+'            );',
+'',
+'            convertirSelector(',
+'                "rfc3_universidad",',
+'                datos.universidades.map(u => ({',
+'                    nombre: u.nombre,',
+'                    valor: u.id',
+'                })),',
+'                "Selecciona una universidad"',
+'            );',
+'',
+'            ["btn_rfc1", "btn_rfc2", "btn_rfc3"]',
+'                .forEach(id => {',
+'                    $(id).disabled = false;',
+'                });',
+'',
+'        } catch (e) {',
+'',
+'            error("resultado_rfc1", e);',
+'            error("resultado_rfc2", e);',
+'            error("resultado_rfc3", e);',
+'',
+'        }',
+'    }',
+'',
+'    // RFC1 - TOP 10 CONDUCTORES',
+'',
+'    async function consultarRFC1() {',
+'',
+'        const salida = $("resultado_rfc1");',
+'',
+'        try {',
+'',
+'            const desde = $("rfc1_inicio").value;',
+'            const hasta = $("rfc1_fin").value;',
+'            const zona = $("rfc1_zona").value;',
+'',
+'            if (!desde || !hasta) {',
+'                throw new Error("Selecciona ambas fechas.");',
+'            }',
+'',
+'            if (desde > hasta) {',
+unistr('                throw new Error("El rango de fechas no es v\00E1lido.");'),
+'            }',
+'',
+'            salida.style.color = "";',
+'            salida.textContent = "Consultando...";',
+'',
+'            const parametros = new URLSearchParams({',
+'                desde: desde,',
+'                hasta: hasta',
+'            });',
+'',
+'            if (zona) {',
+'                parametros.set("zona", zona);',
+'            }',
+'',
+'            const datos = await peticion(',
+'                "/rfc1?" + parametros.toString()',
+'            );',
+'',
+'            salida.innerHTML = tabla(',
+'',
+'                [',
+unistr('                    "Posici\00F3n",'),
+'                    "Conductor",',
+'                    "Zona",',
+'                    "Promedio",',
+unistr('                    "Total rese\00F1as",'),
+'                    "Viajes completados"',
+'                ],',
+'',
+'                datos.map((r, i) => [',
+'                    i + 1,',
+'                    r.conductor,',
+'                    r.zona,',
+'                    numero(r.promedio),',
+'                    r.total_resenas,',
+'                    r.viajes_completados',
+'                ])',
+'',
+'            );',
+'',
+'        } catch (e) {',
+'            error("resultado_rfc1", e);',
+'        }',
+'    }',
+'',
+'    // RFC2 - EVOLUCION MENSUAL',
+'',
+'    async function consultarRFC2() {',
+'',
+'        const salida = $("resultado_rfc2");',
+'',
+'        try {',
+'',
+'            const cedula = $("rfc2_conductor").value;',
+'            const anio = Number($("rfc2_anio").value);',
+'',
+'            if (!cedula) {',
+'                throw new Error("Selecciona un conductor.");',
+'            }',
+'',
+'            if (!Number.isInteger(anio) ||',
+'                anio < 2000 || anio > 2100) {',
+unistr('                throw new Error("Ingresa un a\00F1o v\00E1lido.");'),
+'            }',
+'',
+'            salida.style.color = "";',
+'            salida.textContent = "Consultando...";',
+'',
+'            const parametros = new URLSearchParams({',
+'                cedula: cedula,',
+'                anio: anio',
+'            });',
+'',
+'            const datos = await peticion(',
+'                "/rfc2?" + parametros.toString()',
+'            );',
+'',
+'            const meses = [',
+'                "Enero", "Febrero", "Marzo",',
+'                "Abril", "Mayo", "Junio",',
+'                "Julio", "Agosto", "Septiembre",',
+'                "Octubre", "Noviembre", "Diciembre"',
+'            ];',
+'',
+'            const registros = meses.map((nombre, i) => {',
+'',
+'                const clave = anio + "-" +',
+'                    String(i + 1).padStart(2, "0");',
+'',
+'                const registro = datos.meses.find(',
+'                    r => r.mes === clave',
+'                );',
+'',
+'                return {',
+'                    nombre: nombre,',
+'                    promedio: registro',
+'                        ? registro.promedio',
+'                        : null,',
+'                    total: registro',
+'                        ? registro.total_resenas',
+'                        : 0',
+'                };',
+'',
+'            });',
+'',
+'            salida.innerHTML = `',
+'                <h3>${escapar(datos.conductor)}',
+'                    - ${escapar(datos.anio)}</h3>',
+'',
+'                <div style="padding:20px;border:1px solid #ddd;',
+'                            border-radius:8px;">',
+'',
+unistr('                    <h4>Calificaci\00F3n promedio mensual (0 a 5)</h4>'),
+'',
+'                    ${registros.map(m => `',
+'',
+'                        <div style="display:flex;align-items:center;',
+'                                    gap:12px;margin:12px 0;">',
+'',
+'                            <div style="width:100px;">',
+'                                ${m.nombre}',
+'                            </div>',
+'',
+'                            <div style="flex:1;background:#eee;',
+'                                        height:24px;border-radius:4px;">',
+'',
+'                                <div style="width:${m.promedio == null',
+'                                    ? 0',
+'                                    : Math.max(0, Math.min(100, m.promedio / 5 * 100))}%;',
+'                                            height:24px;background:#2878b5;',
+'                                            border-radius:4px;">',
+'                                </div>',
+'',
+'                            </div>',
+'',
+'                            <div style="width:80px;">',
+'                                ${numero(m.promedio)}',
+'                            </div>',
+'',
+'                        </div>',
+'',
+'                    `).join("")}',
+'',
+'                </div>',
+'            ` + tabla(',
+'',
+unistr('                ["Mes", "Calificaci\00F3n promedio", "Rese\00F1as"],'),
+'',
+'                registros.map(m => [',
+'                    m.nombre,',
+'                    numero(m.promedio),',
+'                    m.total',
+'                ])',
+'',
+'            );',
+'',
+'        } catch (e) {',
+'            error("resultado_rfc2", e);',
+'        }',
+'    }',
+'',
+'    // RFC3 - COMPARATIVO UNIVERSIDADES',
+'',
+'    async function consultarRFC3() {',
+'',
+'        const salida = $("resultado_rfc3");',
+'',
+'        try {',
+'',
+'            const universidad = $("rfc3_universidad").value;',
+'',
+'            if (!universidad) {',
+'                throw new Error("Selecciona una universidad.");',
+'            }',
+'',
+'            salida.style.color = "";',
+'            salida.textContent = "Consultando...";',
+'',
+'            const datos = await peticion(',
+'                "/rfc3?universidad=" +',
+'                encodeURIComponent(universidad)',
+'            );',
+'',
+'            salida.innerHTML = tabla(',
+'',
+'                [',
+'                    "Conductor",',
+'                    "Zona",',
+'                    "Promedio",',
+unistr('                    "Total rese\00F1as",'),
+'                    "% Respondidas",',
+'                    "Promedio zonal",',
+unistr('                    "Comparaci\00F3n zonal"'),
+'                ],',
+'',
+'                datos.map(r => [',
+'                    r.conductor,',
+'                    r.zona,',
+'                    numero(r.promedio),',
+'                    r.total_resenas,',
+'                    Number(r.pct_respondidas).toFixed(1) + "%",',
+'                    numero(r.promedio_zona),',
+'                    r.promedio == null || r.promedio_zona == null',
+'                        ? "Sin datos"',
+'                        : r.bajo_promedio_zonal',
+'                            ? "Por debajo del promedio"',
+'                            : "Igual o superior"',
+'                ])',
+'',
+'            );',
+'',
+'        } catch (e) {',
+'            error("resultado_rfc3", e);',
+'        }',
+'    }',
+'',
+'    $("rfc1_inicio").value = "2026-01-01";',
+'    $("rfc1_fin").value = "2026-12-01";',
+'    $("rfc2_anio").value = "2026";',
+'',
+'    ["btn_rfc1", "btn_rfc2", "btn_rfc3"]',
+'        .forEach(id => {',
+'            $(id).className = "t-Button t-Button--hot";',
+'            $(id).disabled = true;',
+'        });',
+'',
+'    $("btn_rfc1").addEventListener(',
+'        "click", consultarRFC1',
+'    );',
+'',
+'    $("btn_rfc2").addEventListener(',
+'        "click", consultarRFC2',
+'    );',
+'',
+'    $("btn_rfc3").addEventListener(',
+'        "click", consultarRFC3',
+'    );',
+'',
+'    cargarCatalogos();',
+'',
+'})();'))
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'11'
+,p_created_on=>wwv_flow_imp.dz('20261202033808Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202034630Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19591061197424810509)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202033808Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202033808Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(1978577128515398627)
+,p_plug_name=>unistr('Consultas de Reputaci\00F3n')
+,p_static_id=>unistr('consultas-de-reputaci\00F3n')
+,p_title=>unistr('Consultas de Reputaci\00F3n')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'',
+'<div style="padding: 20px;">',
+'',
+unistr('  <h2>Consultas de reputaci\00F3n de Wheels Alpes</h2>'),
+unistr('  <p>Consulta y compara el desempe\00F1o de los conductores seg\00FAn las rese\00F1as recibidas.</p>'),
+'',
+'  <hr>',
+'',
+unistr('  <h3>RFC1 - Top 10 conductores por calificaci\00F3n</h3>'),
+unistr('  <p>Consulta los conductores mejor calificados en un per\00EDodo determinado.</p>'),
+'',
+'  <label>Fecha inicial:</label>',
+'  <input type="date" id="rfc1_inicio">',
+'',
+'  <label>Fecha final:</label>',
+'  <input type="date" id="rfc1_fin">',
+'',
+'  <label>Zona tarifaria de origen:</label>',
+'  <input type="text" id="rfc1_zona" placeholder="Opcional">',
+'',
+'  <button type="button" id="btn_rfc1">Consultar Top 10</button>',
+'',
+'  <div id="resultado_rfc1"></div>',
+'',
+'  <hr>',
+'',
+unistr('  <h3>RFC2 - Evoluci\00F3n de la reputaci\00F3n</h3>'),
+unistr('  <p>Consulta la evoluci\00F3n mensual de la calificaci\00F3n de un conductor.</p>'),
+'',
+'  <label>ID del conductor:</label>',
+'  <input type="text" id="rfc2_conductor" placeholder="ID del conductor">',
+'',
+unistr('  <label>A\00F1o:</label>'),
+'  <input type="number" id="rfc2_anio" value="2026">',
+'',
+unistr('  <button type="button" id="btn_rfc2">Consultar evoluci\00F3n</button>'),
+'',
+'  <div id="resultado_rfc2"></div>',
+'',
+'  <hr>',
+'',
+'  <h3>RFC3 - Comparativo por universidad</h3>',
+unistr('  <p>Compara la reputaci\00F3n de los conductores activos de una universidad.</p>'),
+'',
+'  <label>Universidad:</label>',
+'  <input type="text" id="rfc3_universidad" placeholder="Nombre o ID de universidad">',
+'',
+'  <button type="button" id="btn_rfc3">Consultar comparativo</button>',
+'',
+'  <div id="resultado_rfc3"></div>',
+'',
+'</div>',
+''))
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202033857Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202034207Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00022
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>22
+,p_name=>unistr('Dashboard de Reputaci\00F3n del Conductor')
+,p_alias=>unistr('DASHBOARD-DE-REPUTACI\00D3N-DEL-CONDUCTOR')
+,p_step_title=>unistr('Dashboard de Reputaci\00F3n del Conductor')
+,p_autocomplete_on_off=>'OFF'
+,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'(() => {',
+'',
+'    const API = "https://proyecto-entrega-3-wheelsalpes-grupo-4.onrender.com";',
+'',
+'    const $ = id => document.getElementById(id);',
+'',
+'    function escapar(valor) {',
+'        const div = document.createElement("div");',
+'        div.textContent = valor ?? "";',
+'        return div.innerHTML;',
+'    }',
+'',
+'    function mensaje(texto, error = false) {',
+'        $("p22-mensaje").textContent = texto;',
+'        $("p22-mensaje").style.color =',
+'            error ? "#c62828" : "#238636";',
+'    }',
+'',
+'    async function peticion(ruta) {',
+'',
+'        const respuesta = await fetch(API + ruta);',
+'        const datos = await respuesta.json();',
+'',
+'        if (!respuesta.ok) {',
+'            throw new Error(',
+'                typeof datos.detail === "string"',
+'                    ? datos.detail',
+'                    : JSON.stringify(datos.detail || datos)',
+'            );',
+'        }',
+'',
+'        return datos;',
+'    }',
+'',
+'    async function cargarConductores() {',
+'',
+'        try {',
+'',
+'            const datos = await peticion("/catalogos");',
+'',
+'            const selector = $("p22-conductor");',
+'',
+'            selector.replaceChildren(',
+'                new Option("Selecciona un conductor", "")',
+'            );',
+'',
+'            datos.conductores.forEach(c => {',
+'                selector.add(',
+'                    new Option(c.nombre, c.cedula)',
+'                );',
+'            });',
+'',
+'            $("p22-consultar").disabled = false;',
+'',
+'            mensaje("Conductores cargados correctamente.");',
+'',
+'        } catch (error) {',
+'',
+'            mensaje(error.message, true);',
+'',
+'        }',
+'',
+'    }',
+'',
+'    function fechaBogota(valor) {',
+'',
+'        const fecha = new Date(valor);',
+'',
+'        return new Intl.DateTimeFormat("en-CA", {',
+'            timeZone: "America/Bogota",',
+'            year: "numeric",',
+'            month: "2-digit",',
+'            day: "2-digit"',
+'        }).format(fecha);',
+'',
+'    }',
+'',
+'    function promedio(lista) {',
+'',
+'        if (!lista.length) return null;',
+'',
+'        return lista.reduce(',
+'            (suma, r) => suma + Number(r.calificacion), 0',
+'        ) / lista.length;',
+'',
+'    }',
+'',
+'    async function consultarDashboard() {',
+'',
+'        try {',
+'',
+'            const selector = $("p22-conductor");',
+'            const cedula = selector.value;',
+'            const desde = $("p22-desde").value;',
+'            const hasta = $("p22-hasta").value;',
+'',
+'            if (!cedula) {',
+'                throw new Error("Selecciona un conductor.");',
+'            }',
+'',
+'            if (!desde || !hasta || desde > hasta) {',
+unistr('                throw new Error("Selecciona un rango de fechas v\00E1lido.");'),
+'            }',
+'',
+'            $("p22-consultar").disabled = true;',
+'',
+'            mensaje("Calculando indicadores...");',
+'',
+'            const datos = await peticion(',
+'                "/conductores/" +',
+'                encodeURIComponent(cedula) +',
+'                "/historial?orden=fecha"',
+'            );',
+'',
+'            const resenas = datos.filter(r => {',
+'',
+'                const fecha = fechaBogota(r.fecha_creacion);',
+'',
+'                return fecha >= desde && fecha <= hasta;',
+'',
+'            });',
+'',
+'            const visibles = resenas.filter(r =>',
+'                r.estado === "publicada" ||',
+'                r.estado === "destacada"',
+'            );',
+'',
+'            const eliminadas = resenas.filter(r =>',
+'                r.estado === "eliminada"',
+'            ).length;',
+'',
+'            const respondidas = resenas.filter(r =>',
+'                r.respondida',
+'            ).length;',
+'',
+'            const porcentaje = resenas.length',
+'                ? respondidas / resenas.length * 100',
+'                : 0;',
+'',
+'            const media = promedio(visibles);',
+'',
+'            $("p22-nombre").textContent =',
+'                selector.options[selector.selectedIndex].text;',
+'',
+'            $("p22-promedio").textContent =',
+'                media === null',
+'                    ? "Sin datos"',
+unistr('                    : "\2605 " + media.toFixed(2);'),
+'',
+'            $("p22-total").textContent =',
+'                resenas.length;',
+'',
+'            $("p22-respondidas").textContent =',
+'                porcentaje.toFixed(1) + "%";',
+'',
+'            $("p22-eliminadas").textContent =',
+'                eliminadas;',
+'',
+'            mostrarGrafico(visibles, desde, hasta);',
+'',
+'            mensaje(',
+'                "Dashboard actualizado correctamente. " +',
+unistr('                resenas.length + " rese\00F1as en el per\00EDodo."'),
+'            );',
+'',
+'        } catch (error) {',
+'',
+'            $("p22-nombre").textContent = "";',
+'            $("p22-promedio").textContent = "--";',
+'            $("p22-total").textContent = "--";',
+'            $("p22-respondidas").textContent = "--";',
+'            $("p22-eliminadas").textContent = "--";',
+'            $("p22-grafico").textContent =',
+'                "No se pudieron calcular los indicadores.";',
+'',
+'            mensaje(error.message, true);',
+'',
+'        } finally {',
+'',
+'            $("p22-consultar").disabled = false;',
+'',
+'        }',
+'',
+'    }',
+'',
+'    function mostrarGrafico(resenas, desde, hasta) {',
+'',
+'        const grupos = {};',
+'',
+'        resenas.forEach(r => {',
+'',
+'            const mes = fechaBogota(',
+'                r.fecha_creacion',
+'            ).slice(0, 7);',
+'',
+'            if (!grupos[mes]) {',
+'                grupos[mes] = [];',
+'            }',
+'',
+'            grupos[mes].push(r);',
+'',
+'        });',
+'',
+'        const registros = [];',
+'',
+'        let anio = Number(desde.slice(0, 4));',
+'        let mes = Number(desde.slice(5, 7));',
+'',
+'        const ultimo = hasta.slice(0, 7);',
+'',
+'        while (true) {',
+'',
+'            const clave =',
+'                anio + "-" +',
+'                String(mes).padStart(2, "0");',
+'',
+'            if (clave > ultimo) break;',
+'',
+'            const lista = grupos[clave] || [];',
+'',
+'            registros.push({',
+'                mes: clave,',
+'                promedio: promedio(lista),',
+'                total: lista.length',
+'            });',
+'',
+'            mes++;',
+'',
+'            if (mes > 12) {',
+'                mes = 1;',
+'                anio++;',
+'            }',
+'',
+'        }',
+'',
+'        $("p22-grafico").innerHTML = `',
+'',
+unistr('            <p>Calificaci\00F3n promedio mensual (0 a 5)</p>'),
+'',
+'            ${registros.map(r => `',
+'',
+'                <div style="display:flex;align-items:center;',
+'                            gap:15px;margin:12px 0;">',
+'',
+'                    <div style="width:85px;">',
+'                        ${escapar(r.mes)}',
+'                    </div>',
+'',
+'                    <div style="flex:1;background:#eee;',
+'                                border-radius:5px;height:26px;">',
+'',
+'                        <div style="height:26px;',
+'                                    border-radius:5px;',
+'                                    background:#2878b5;',
+'                                    width:${r.promedio === null',
+'                                        ? 0',
+'                                        : Math.max(0, Math.min(100, r.promedio / 5 * 100))}%;">',
+'                        </div>',
+'',
+'                    </div>',
+'',
+'                    <div style="width:85px;">',
+'                        ${r.promedio === null',
+'                            ? "Sin datos"',
+'                            : r.promedio.toFixed(2)}',
+'                    </div>',
+'',
+'                </div>',
+'',
+'            `).join("")}',
+'',
+'            <div style="overflow-x:auto;margin-top:25px;">',
+'',
+'                <table class="t-Report-report"',
+'                       style="width:100%;border-collapse:collapse;">',
+'',
+'                    <thead>',
+'                        <tr style="background:#303030;color:white;">',
+'                            <th style="padding:12px;">Mes</th>',
+'                            <th style="padding:12px;">Promedio</th>',
+unistr('                            <th style="padding:12px;">Rese\00F1as visibles</th>'),
+'                        </tr>',
+'                    </thead>',
+'',
+'                    <tbody>',
+'',
+'                        ${registros.map((r, i) => `',
+'',
+'                            <tr style="background:${i % 2 === 0',
+'                                ? "#f5f5f5"',
+'                                : "#fff"};color:#222;">',
+'',
+'                                <td style="padding:12px;">',
+'                                    ${escapar(r.mes)}',
+'                                </td>',
+'',
+'                                <td style="padding:12px;">',
+'                                    ${r.promedio === null',
+'                                        ? "Sin datos"',
+'                                        : r.promedio.toFixed(2)}',
+'                                </td>',
+'',
+'                                <td style="padding:12px;">',
+'                                    ${r.total}',
+'                                </td>',
+'',
+'                            </tr>',
+'',
+'                        `).join("")}',
+'',
+'                    </tbody>',
+'',
+'                </table>',
+'',
+'            </div>',
+'        `;',
+'',
+'    }',
+'',
+'    $("p22-desde").value = "2026-01-01";',
+'    $("p22-hasta").value = "2026-12-01";',
+'',
+'    $("p22-consultar").disabled = true;',
+'',
+'    $("p22-consultar").addEventListener(',
+'        "click", consultarDashboard',
+'    );',
+'',
+'    cargarConductores();',
+'',
+'})();'))
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'11'
+,p_created_on=>wwv_flow_imp.dz('20261202035055Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202035949Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19592879139145887302)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202035056Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202035056Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(1978577298012398628)
+,p_plug_name=>unistr('Indicadores de Reputaci\00F3n')
+,p_static_id=>unistr('indicadores-de-reputaci\00F3n')
+,p_title=>unistr('Indicadores de Reputaci\00F3n')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'<div id="dashboard-conductor" style="padding:20px;">',
+'',
+unistr('    <h2>Tablero de reputaci\00F3n del conductor</h2>'),
+'',
+unistr('    <p>Consulta los indicadores de reputaci\00F3n'),
+unistr('       y su evoluci\00F3n en el tiempo.</p>'),
+'',
+'    <div style="border:1px solid #ddd;border-radius:8px;',
+'                padding:20px;margin-bottom:25px;">',
+'',
+'        <label for="p22-conductor">Conductor</label>',
+'',
+'        <select id="p22-conductor"',
+'                class="apex-item-select"',
+'                style="display:block;width:100%;margin-bottom:15px;">',
+'            <option value="">Cargando conductores...</option>',
+'        </select>',
+'',
+'        <div style="display:flex;gap:20px;flex-wrap:wrap;',
+'                    align-items:end;">',
+'',
+'            <div>',
+'                <label for="p22-desde">Fecha inicial</label>',
+'                <input type="date" id="p22-desde"',
+'                       style="display:block;">',
+'            </div>',
+'',
+'            <div>',
+'                <label for="p22-hasta">Fecha final</label>',
+'                <input type="date" id="p22-hasta"',
+'                       style="display:block;">',
+'            </div>',
+'',
+'            <button type="button" id="p22-consultar"',
+'                    class="t-Button t-Button--hot">',
+'                Consultar dashboard',
+'            </button>',
+'',
+'        </div>',
+'',
+'    </div>',
+'',
+'    <div id="p22-mensaje" role="status"',
+'         style="margin-bottom:20px;"></div>',
+'',
+'    <h2 id="p22-nombre"></h2>',
+'',
+'    <div style="display:grid;',
+'                grid-template-columns:repeat(auto-fit,minmax(210px,1fr));',
+'                gap:15px;margin-bottom:25px;">',
+'',
+'        <div style="border:1px solid #ddd;border-radius:8px;',
+'                    padding:25px;border-top:4px solid #d99b00;">',
+unistr('            <p>Calificaci\00F3n promedio</p>'),
+'            <h1 id="p22-promedio" style="color:#d99b00;">--</h1>',
+'        </div>',
+'',
+'        <div style="border:1px solid #ddd;border-radius:8px;',
+'                    padding:25px;border-top:4px solid #2878b5;">',
+unistr('            <p>Rese\00F1as recibidas</p>'),
+'            <h1 id="p22-total">--</h1>',
+'        </div>',
+'',
+'        <div style="border:1px solid #ddd;border-radius:8px;',
+'                    padding:25px;border-top:4px solid #238636;">',
+unistr('            <p>Rese\00F1as respondidas</p>'),
+'            <h1 id="p22-respondidas" style="color:#238636;">--</h1>',
+'        </div>',
+'',
+'        <div style="border:1px solid #ddd;border-radius:8px;',
+'                    padding:25px;border-top:4px solid #c62828;">',
+unistr('            <p>Rese\00F1as eliminadas</p>'),
+'            <h1 id="p22-eliminadas" style="color:#c62828;">--</h1>',
+'        </div>',
+'',
+'    </div>',
+'',
+'    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;">',
+'',
+unistr('        <h3>Evoluci\00F3n de la calificaci\00F3n promedio</h3>'),
+'',
+'        <div id="p22-grafico">',
+'            Selecciona un conductor y un rango de fechas.',
+'        </div>',
+'',
+'    </div>',
+'',
+'</div>'))
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202035219Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202035949Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+end;
+/
+prompt --application/pages/page_00023
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>23
+,p_name=>unistr('Dashboard de Reputaci\00F3n del Pasajero')
+,p_alias=>unistr('DASHBOARD-DE-REPUTACI\00D3N-DEL-PASAJERO')
+,p_step_title=>unistr('Dashboard de Reputaci\00F3n del Pasajero')
+,p_autocomplete_on_off=>'OFF'
+,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'(() => {',
+'',
+'    const API = "https://proyecto-entrega-3-wheelsalpes-grupo-4.onrender.com";',
+'',
+'    const $ = id => document.getElementById(id);',
+'',
+'    function escapar(valor) {',
+'        const div = document.createElement("div");',
+'        div.textContent = valor ?? "";',
+'        return div.innerHTML;',
+'    }',
+'',
+'    function mensaje(texto, error = false) {',
+'',
+'        $("p23-mensaje").textContent = texto;',
+'',
+'        $("p23-mensaje").style.color =',
+'            error ? "#c62828" : "#238636";',
+'',
+'    }',
+'',
+'    async function peticion(ruta) {',
+'',
+'        const respuesta = await fetch(API + ruta);',
+'        const datos = await respuesta.json();',
+'',
+'        if (!respuesta.ok) {',
+'',
+'            throw new Error(',
+'                typeof datos.detail === "string"',
+'                    ? datos.detail',
+'                    : JSON.stringify(datos.detail || datos)',
+'            );',
+'',
+'        }',
+'',
+'        return datos;',
+'',
+'    }',
+'',
+'    function fechaBogota(valor) {',
+'',
+'        const partes = new Intl.DateTimeFormat("en-CA", {',
+'            timeZone: "America/Bogota",',
+'            year: "numeric",',
+'            month: "2-digit",',
+'            day: "2-digit"',
+'        }).formatToParts(new Date(valor));',
+'',
+'        const obtener = tipo =>',
+'            partes.find(p => p.type === tipo).value;',
+'',
+'        return obtener("year") + "-" +',
+'               obtener("month") + "-" +',
+'               obtener("day");',
+'',
+'    }',
+'',
+'    function promedio(lista, atributo) {',
+'',
+'        if (!lista.length) {',
+'            return null;',
+'        }',
+'',
+'        return lista.reduce(',
+'            (suma, r) => suma + Number(r[atributo]),',
+'            0',
+'        ) / lista.length;',
+'',
+'    }',
+'',
+'    function formatoPromedio(valor) {',
+'',
+'        return valor === null',
+'            ? "Sin datos"',
+unistr('            : "\2605 " + valor.toFixed(2);'),
+'',
+'    }',
+'',
+'    async function consultarDashboard() {',
+'',
+'        try {',
+'',
+'            const cedula = $("p23-pasajero").value.trim();',
+'            const desde = $("p23-desde").value;',
+'            const hasta = $("p23-hasta").value;',
+'',
+'            if (!cedula) {',
+unistr('                throw new Error("Ingresa la c\00E9dula del pasajero.");'),
+'            }',
+'',
+'            if (!desde || !hasta || desde > hasta) {',
+unistr('                throw new Error("Selecciona un rango de fechas v\00E1lido.");'),
+'            }',
+'',
+'            $("p23-consultar").disabled = true;',
+'',
+'            mensaje("Calculando indicadores...");',
+'',
+'            const [historial, perfil] = await Promise.all([',
+'',
+'                peticion(',
+'                    "/pasajeros/" +',
+'                    encodeURIComponent(cedula) +',
+'                    "/resenas"',
+'                ),',
+'',
+'                peticion(',
+'                    "/pasajeros/" +',
+'                    encodeURIComponent(cedula) +',
+'                    "/calificaciones"',
+'                )',
+'',
+'            ]);',
+'',
+'            const resenas = historial.filter(r => {',
+'',
+'                const fecha = fechaBogota(',
+'                    r.fecha_creacion',
+'                );',
+'',
+'                return fecha >= desde &&',
+'                       fecha <= hasta;',
+'',
+'            });',
+'',
+'            const calificaciones =',
+'                perfil.calificaciones.filter(c => {',
+'',
+'                    const fecha = fechaBogota(c.fecha);',
+'',
+'                    return fecha >= desde &&',
+'                           fecha <= hasta;',
+'',
+'                });',
+'',
+'            const total = resenas.length;',
+'',
+'            const otorgada = promedio(',
+'                resenas,',
+'                "calificacion"',
+'            );',
+'',
+'            const respuestas = resenas.filter(r =>',
+'                r.tiene_respuesta',
+'            ).length;',
+'',
+'            const recibida = promedio(',
+'                calificaciones,',
+'                "puntuacion"',
+'            );',
+'',
+'            $("p23-nombre").textContent =',
+'                perfil.pasajero;',
+'',
+'            $("p23-total").textContent = total;',
+'',
+'            $("p23-otorgada").textContent =',
+'                formatoPromedio(otorgada);',
+'',
+'            $("p23-respuestas").textContent =',
+'                respuestas;',
+'',
+'            $("p23-recibida").textContent =',
+'                formatoPromedio(recibida);',
+'',
+'            mostrarGrafico(resenas);',
+'',
+'            mostrarCalificaciones(calificaciones);',
+'',
+'            mensaje(',
+'                "Dashboard actualizado correctamente. " +',
+unistr('                total + " rese\00F1as escritas y " +'),
+'                calificaciones.length +',
+unistr('                " calificaciones recibidas en el per\00EDodo."'),
+'            );',
+'',
+'        } catch (error) {',
+'',
+'            $("p23-nombre").textContent = "";',
+'            $("p23-total").textContent = "--";',
+'            $("p23-otorgada").textContent = "--";',
+'            $("p23-respuestas").textContent = "--";',
+'            $("p23-recibida").textContent = "--";',
+'',
+'            $("p23-grafico").textContent =',
+'                "No se pudieron cargar los resultados.";',
+'',
+'            $("p23-calificaciones").textContent =',
+'                "No se pudieron cargar las calificaciones.";',
+'',
+'            mensaje(error.message, true);',
+'',
+'        } finally {',
+'',
+'            $("p23-consultar").disabled = false;',
+'',
+'        }',
+'',
+'    }',
+'',
+'    function mostrarGrafico(resenas) {',
+'',
+'        if (!resenas.length) {',
+'',
+'            $("p23-grafico").textContent =',
+unistr('                "No hay rese\00F1as en el per\00EDodo seleccionado.";'),
+'',
+'            return;',
+'',
+'        }',
+'',
+'        const distribucion = [5, 4, 3, 2, 1].map(n => ({',
+'',
+'            estrellas: n,',
+'',
+'            cantidad: resenas.filter(r =>',
+'                Number(r.calificacion) === n',
+'            ).length',
+'',
+'        }));',
+'',
+'        $("p23-grafico").innerHTML = `',
+'',
+'            ${distribucion.map(r => `',
+'',
+'                <div style="display:flex;align-items:center;',
+'                            gap:15px;margin:15px 0;">',
+'',
+'                    <div style="width:110px;color:#d99b00;">',
+unistr('                        ${"\2605".repeat(r.estrellas)}'),
+'                    </div>',
+'',
+'                    <div style="flex:1;background:#eee;',
+'                                height:28px;border-radius:5px;">',
+'',
+'                        <div style="height:28px;',
+'                                    background:#2878b5;',
+'                                    border-radius:5px;',
+'                                    width:${r.cantidad /',
+'                                    resenas.length * 100}%;">',
+'                        </div>',
+'',
+'                    </div>',
+'',
+'                    <div style="width:100px;">',
+unistr('                        ${r.cantidad} rese\00F1as'),
+'                    </div>',
+'',
+'                </div>',
+'',
+'            `).join("")}',
+'',
+'        `;',
+'',
+'    }',
+'',
+'    function mostrarCalificaciones(calificaciones) {',
+'',
+'        const contenedor = $("p23-calificaciones");',
+'',
+'        if (!calificaciones.length) {',
+'',
+'            contenedor.textContent =',
+unistr('                "No hay calificaciones recibidas en el per\00EDodo.";'),
+'',
+'            return;',
+'',
+'        }',
+'',
+'        contenedor.innerHTML = `',
+'',
+'            <div style="overflow-x:auto;">',
+'',
+'                <table class="t-Report-report"',
+'                       style="width:100%;border-collapse:collapse;">',
+'',
+'                    <thead>',
+'',
+'                        <tr style="background:#303030;color:white;">',
+'',
+'                            <th style="padding:12px;">Conductor</th>',
+'',
+'                            <th style="padding:12px;">Fecha</th>',
+'',
+unistr('                            <th style="padding:12px;">Calificaci\00F3n</th>'),
+'',
+'                            <th style="padding:12px;">Comentario</th>',
+'',
+'                        </tr>',
+'',
+'                    </thead>',
+'',
+'                    <tbody>',
+'',
+'                        ${calificaciones.map((c, i) => `',
+'',
+'                            <tr style="background:${i % 2 === 0',
+'                                ? "#f5f5f5"',
+'                                : "#fff"};color:#222;">',
+'',
+'                                <td style="padding:12px;">',
+'                                    ${escapar(c.conductor)}',
+'                                </td>',
+'',
+'                                <td style="padding:12px;">',
+'                                    ${escapar(fechaBogota(c.fecha))}',
+'                                </td>',
+'',
+'                                <td style="padding:12px;color:#d99b00;">',
+unistr('                                    ${"\2605".repeat('),
+'                                        Math.max(',
+'                                            0,',
+'                                            Math.min(5, Number(c.puntuacion) || 0)',
+'                                        )',
+'                                    )}',
+'                                </td>',
+'',
+'                                <td style="padding:12px;">',
+'                                    ${escapar(c.comentario || "Sin comentario")}',
+'                                </td>',
+'',
+'                            </tr>',
+'',
+'                        `).join("")}',
+'',
+'                    </tbody>',
+'',
+'                </table>',
+'',
+'            </div>',
+'',
+'        `;',
+'',
+'    }',
+'',
+'    $("p23-desde").value = "2026-01-01";',
+'    $("p23-hasta").value = "2026-12-01";',
+'',
+'    $("p23-consultar").addEventListener(',
+'        "click",',
+'        consultarDashboard',
+'    );',
+'',
+'})();'))
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'11'
+,p_created_on=>wwv_flow_imp.dz('20261202040306Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202040642Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_last_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19596165711524265990)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(7566861302098337158)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202040307Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040307Z')
+,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
+,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(1978577318801398629)
+,p_plug_name=>'Indicadores del Pasajero'
+,p_static_id=>'indicadores-del-pasajero'
+,p_title=>'Indicadores del Pasajero'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'<div id="dashboard-pasajero" style="padding:20px;">',
+'',
+unistr('    <h2>Tablero de reputaci\00F3n del pasajero</h2>'),
+'',
+unistr('    <p>Consulta los indicadores de tus rese\00F1as'),
+'       y las calificaciones recibidas de los conductores.</p>',
+'',
+'    <div style="border:1px solid #ddd;border-radius:8px;',
+'                padding:20px;margin-bottom:25px;">',
+'',
+unistr('        <label for="p23-pasajero">C\00E9dula del pasajero</label>'),
+'',
+'        <input type="text" id="p23-pasajero"',
+'               class="apex-item-text"',
+unistr('               placeholder="Ingresa tu c\00E9dula"'),
+'               style="display:block;width:100%;margin-bottom:15px;">',
+'',
+'        <div style="display:flex;gap:20px;flex-wrap:wrap;',
+'                    align-items:end;">',
+'',
+'            <div>',
+'                <label for="p23-desde">Fecha inicial</label>',
+'                <input type="date" id="p23-desde"',
+'                       style="display:block;">',
+'            </div>',
+'',
+'            <div>',
+'                <label for="p23-hasta">Fecha final</label>',
+'                <input type="date" id="p23-hasta"',
+'                       style="display:block;">',
+'            </div>',
+'',
+'            <button type="button" id="p23-consultar"',
+'                    class="t-Button t-Button--hot">',
+'                Consultar dashboard',
+'            </button>',
+'',
+'        </div>',
+'',
+'    </div>',
+'',
+'    <div id="p23-mensaje" role="status"',
+'         style="margin-bottom:20px;"></div>',
+'',
+'    <h2 id="p23-nombre"></h2>',
+'',
+'    <div style="display:grid;',
+'                grid-template-columns:repeat(auto-fit,minmax(210px,1fr));',
+'                gap:15px;margin-bottom:25px;">',
+'',
+'        <div style="border:1px solid #ddd;border-radius:8px;',
+'                    padding:25px;border-top:4px solid #2878b5;">',
+unistr('            <p>Total de rese\00F1as escritas</p>'),
+'            <h1 id="p23-total">--</h1>',
+'        </div>',
+'',
+'        <div style="border:1px solid #ddd;border-radius:8px;',
+'                    padding:25px;border-top:4px solid #d99b00;">',
+unistr('            <p>Calificaci\00F3n promedio otorgada</p>'),
+'            <h1 id="p23-otorgada" style="color:#d99b00;">--</h1>',
+'        </div>',
+'',
+'        <div style="border:1px solid #ddd;border-radius:8px;',
+'                    padding:25px;border-top:4px solid #238636;">',
+unistr('            <p>Rese\00F1as que recibieron respuesta</p>'),
+'            <h1 id="p23-respuestas" style="color:#238636;">--</h1>',
+'        </div>',
+'',
+'        <div style="border:1px solid #ddd;border-radius:8px;',
+'                    padding:25px;border-top:4px solid #8054b3;">',
+unistr('            <p>Calificaci\00F3n promedio recibida</p>'),
+'            <h1 id="p23-recibida" style="color:#8054b3;">--</h1>',
+'        </div>',
+'',
+'    </div>',
+'',
+'    <div style="border:1px solid #ddd;border-radius:8px;',
+'                padding:20px;margin-bottom:20px;">',
+'',
+unistr('        <h3>Distribuci\00F3n de rese\00F1as escritas</h3>'),
+'',
+'        <div id="p23-grafico">',
+'            Consulta el dashboard para visualizar los resultados.',
+'        </div>',
+'',
+'    </div>',
+'',
+'    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;">',
+'',
+'        <h3>Calificaciones recibidas de los conductores</h3>',
+'',
+'        <div id="p23-calificaciones">',
+'            No se ha realizado ninguna consulta.',
+'        </div>',
+'',
+'    </div>',
+'',
+'</div>'))
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202040519Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040519Z')
 ,p_created_by=>'E.SERNAM@UNIANDES.EDU.CO'
 ,p_updated_by=>'E.SERNAM@UNIANDES.EDU.CO'
 );
